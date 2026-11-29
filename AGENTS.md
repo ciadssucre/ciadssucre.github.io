@@ -2,23 +2,40 @@
 
 ## Project
 
-Static GitHub Pages site for CIADS Sucre (Spanish-language NGO). Plain HTML/CSS/JS with no build system, package manager, tests, lint, or CI. Pages are served directly from the repo root; preview with `python -m http.server 8000` or by opening `index.html`.
+Static site for CIADS Sucre built with **Astro 7 + Tailwind CSS 4**. Spanish-language content, deployed to GitHub Pages. There is no backend, database, or online form.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # local development
+npm run build    # static output in dist/
+npm run preview  # preview the built site
+npm run check    # Astro/TypeScript diagnostics
+```
+
+Always run `npm run check` and `npm run build` before committing.
 
 ## Structure
 
-- `assets2/` is the HTML5 UP "Massively" theme used by `index.html`, `acerca-de.html`, `contacto.html`, and `proyecto2.html`–`proyecto6.html`.
-- `assets/` is the separate HTML5 UP "Story" theme used only by `esperanza.html`. Its classes and layout differ; do not copy markup between the two themes.
-- `proyecto6 copy.html` is an unlinked duplicate; `reference.html` is the untouched template reference page (it links to nonexistent `generic.html`/`elements.html`); `styles/style.css` is unused. Do not treat these as production pages.
-- Navigation, footer, contact/social links, and script tags are duplicated in every HTML file. Update all production pages when changing shared content.
+- `src/pages/` — routes: `/`, `/proyectos/`, `/proyectos/[slug]/`, `/acerca-de/`, `/contacto/`, `/404`.
+- `src/content/projects/*.md` — all projects, campaigns and publications. The filename is the URL slug.
+- `src/content.config.ts` — frontmatter schema (`type`, `status`, `cover`, `gallery`, `featured`, `order`, etc.).
+- `src/assets/projects/<slug>/` — local images; reference them from frontmatter with relative paths such as `../../assets/projects/agua/cover.jpg`. Astro optimizes them to WebP at build time.
+- `src/components/` — shared header, footer, cards and CTA; edit once, not per page.
+- `src/data/site.ts` — contact details, navigation and work areas. Shared data lives here.
+- `public/` — favicon, robots, OG image and legacy redirect HTML files.
 
-## Editing
+## Conventions
 
-- `assets*/css/main.css` is precompiled. Sass sources exist under `assets*/sass/`, but there is no Sass build config or dependency; editing Sass alone has no effect. Edit the CSS directly or compile manually, e.g. `sass assets2/sass/main.scss assets2/css/main.css`.
-- Most photos are hotlinked from `https://i.ibb.co/...`; only `img/pagConstruccion.jpg` exists locally. Verify external image URLs when replacing content.
-- Keep `lang="es"` and UTF-8. The content mixes literal accents with HTML entities; preserve the surrounding style.
+- Keep all public text in Spanish (`lang="es"`) and UTF-8.
+- `status: archivo` marks past campaigns or publications; `featured: true` shows a card on the home page.
+- Every image needs a real `alt`. Do not hotlink external image hosts.
+- Instagram is intentionally omitted because the old site had no real URL.
+- Old URLs (`proyecto2.html`, `esperanza.html`, etc.) must keep their redirect stubs in `public/`.
 
-## Gotchas
+## Deploy and git
 
-- `.gitignore` excludes `*.png`, `*.zip`, and `*.txt`. New PNG images or text docs will not be committed unless added with `git add -f`; prefer JPG.
-- No automated checks exist. Manually load each changed page and verify relative links/assets, especially `esperanza.html` (references `assets/`, not `assets2/`).
-- The default branch is `main` (GitHub Pages deploy source). Work has historically reached it via PRs from `desarrollo`/`pablodev`; confirm the current branch before committing.
+- `.github/workflows/deploy.yml` builds and deploys on push to `main`; GitHub Pages source must be **GitHub Actions**.
+- Work happens on the `redesign` branch. Commit and push after each logical change; never push directly to `main`; never force-push.
+- The original template site is preserved in the `legacy` branch and the `pre-redesign` tag.

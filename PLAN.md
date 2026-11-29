@@ -4,9 +4,23 @@
 **Objetivo:** reemplazar la landing basada en HTML5 UP por un sitio multipágina moderno, mantenible y accesible, reutilizando el contenido existente.
 **Stack:** Astro + Tailwind CSS + contenido en Markdown.
 **Hosting:** GitHub Pages (sitio estático).
-**Estado:** pendiente de inicio.
+**Estado:** implementado en la rama `redesign`; pendiente de revisión con la ONG y fusión a `main`.
 
-> Nota: existe otro `PLAN.md` en esta carpeta para el proyecto ITEC. Este archivo es independiente y no debe sobrescribirlo.
+## Progreso
+
+| Etapa | Estado |
+| --- | --- |
+| 0. Respaldo y preparación | ✅ |
+| 1. Auditoría de contenido | ✅ |
+| 2. Base del proyecto | ✅ |
+| 3. Sistema de diseño y layout | ✅ |
+| 4. Páginas principales | ✅ |
+| 5. Migración de proyectos a Markdown | ✅ |
+| 6. Imágenes y medios | ✅ |
+| 7. SEO, accesibilidad y compatibilidad | ✅ |
+| 8. QA | ✅ |
+| 9. Deploy | ✅ (workflow listo; falta activar Pages en GitHub) |
+| 10. Corte y documentación | ✅ (falta aprobación y merge a `main`) |
 
 ---
 
@@ -165,3 +179,16 @@ npm run check
 - URLs antiguas rotas si no se crean redirecciones.
 - Fotos de personas sin autorización.
 - Commits automáticos con archivos incorrectos si no se revisa `git status`.
+
+---
+
+## Bitácora
+
+| Fecha | Hito |
+| --- | --- |
+| 2026-11-29 | Respaldo `pre-redesign`, rama `legacy` y rama `redesign`. |
+| 2026-11-29 | Inventario de contenido y decisiones editoriales. |
+| 2026-11-29 | Scaffold Astro + Tailwind, diseño y componentes compartidos. |
+| 2026-11-29 | Migración de 6 proyectos y 29 imágenes al repo. |
+| 2026-11-29 | Páginas, SEO, 404, redirecciones y workflow de deploy. |
+| 2026-11-29 | `npm run check` y `npm run build` correctos; sin enlaces rotos internos ni `alt=""`. |
