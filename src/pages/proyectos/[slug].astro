@@ -1,0 +1,193 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { projectHref, projectSlug, projectStatusLabel, projectTypeLabel, type Project } from '../../lib/projects';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: projectSlug(project) },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const href = projectHref(project);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <article>
+    <div class="mx-auto max-w-6xl px-5 pb-4 pt-10 sm:px-8 sm:pt-14">
+      <a
+        href="/proyectos/"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-moss transition hover:text-forest"
+      >
+        <Icon name="chevron-left" class="h-4 w-4" />
+        Volver a proyectos
+      </a>
+
+      <header class="mt-8 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-sage/70 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-forest">
+            {projectTypeLabel(project.data.type)}
+          </span>
+          <span class="rounded-full border border-line px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-moss">
+            {project.data.category}
+          </span>
+          <span
+            class:list={[
+              'rounded-full px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em]',
+              project.data.status === 'vigente'
+                ? 'bg-forest/10 text-forest'
+                : 'bg-sand text-ink/60',
+            ]}
+          >
+            {projectStatusLabel(project.data.status)}
+          </span>
+        </div>
+        <h1 class="mt-5 font-serif text-4xl leading-[1.1] text-ink sm:text-5xl">
+          {project.data.title}
+        </h1>
+        <p class="mt-5 text-lg leading-8 text-ink/70">{project.data.summary}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-moss">
+          {project.data.location && (
+            <span class="inline-flex items-center gap-2">
+              <Icon name="map-pin" class="h-4 w-4" />
+              {project.data.location}
+            </span>
+          )}
+          {project.data.year && (
+            <span class="inline-flex items-center gap-2">
+              <Icon name="calendar" class="h-4 w-4" />
+              {project.data.year}
+            </span>
+          )}
+        </div>
+      </header>
+
+      {
+        project.data.cover && (
+          <div class="mt-10 overflow-hidden rounded-[2rem] bg-sand">
+            <Image
+              src={project.data.cover}
+              alt={project.data.coverAlt ?? project.data.title}
+              widths={[720, 1080, 1440]}
+              sizes="(min-width: 1024px) 1152px, 100vw"
+              class="aspect-[16/9] w-full object-cover"
+              loading="eager"
+            />
+          </div>
+        )
+      }
+
+      <div class="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div class="prose-ciads max-w-3xl">
+          <Content />
+        </div>
+
+        <aside class="h-fit rounded-[1.5rem] border border-line/80 bg-white/70 p-6 lg:sticky lg:top-28">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-clay">Ficha</h2>
+          <dl class="mt-4 space-y-4 text-sm">
+            <div>
+              <dt class="text-moss">Tipo</dt>
+              <dd class="mt-1 font-medium text-ink">{projectTypeLabel(project.data.type)}</dd>
+            </div>
+            <div>
+              <dt class="text-moss">Área</dt>
+              <dd class="mt-1 font-medium text-ink">{project.data.category}</dd>
+            </div>
+            <div>
+              <dt class="text-moss">Estado</dt>
+              <dd class="mt-1 font-medium text-ink">{projectStatusLabel(project.data.status)}</dd>
+            </div>
+            {project.data.location && (
+              <div>
+                <dt class="text-moss">Lugar</dt>
+                <dd class="mt-1 font-medium text-ink">{project.data.location}</dd>
+              </div>
+            )}
+            {project.data.year && (
+              <div>
+                <dt class="text-moss">Año</dt>
+                <dd class="mt-1 font-medium text-ink">{project.data.year}</dd>
+              </div>
+            )}
+          </dl>
+
+          {
+            project.data.externalUrl && (
+              <a
+                href={project.data.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-forest transition hover:text-clay"
+              >
+                {project.data.externalLabel ?? 'Ver documento'}
+                <Icon name="external" class="h-4 w-4" />
+              </a>
+            )
+          }
+
+          <div class="mt-6 border-t border-line pt-6">
+            <p class="text-sm leading-6 text-ink/65">¿Quieres saber más sobre esta iniciativa?</p>
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-cream transition hover:bg-forest-deep"
+            >
+              <Icon name="message" class="h-4 w-4" />
+              Escríbenos
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      {
+        project.data.gallery.length > 0 && (
+          <section class="mt-16 border-t border-line pt-12">
+            <h2 class="font-serif text-3xl text-ink">Galería</h2>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {project.data.gallery.map((item) => (
+                <div class="overflow-hidden rounded-2xl bg-sand">
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    widths={[400, 640, 900]}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    class="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <div class="mt-14 flex flex-wrap items-center gap-4 border-t border-line pt-8">
+        <a href="/proyectos/" class="inline-flex items-center gap-2 text-sm font-semibold text-forest">
+          <Icon name="chevron-left" class="h-4 w-4" />
+          Todos los proyectos
+        </a>
+        <span class="hidden text-line sm:inline" aria-hidden="true">|</span>
+        <a href={href} class="hidden text-sm text-moss sm:inline">Enlace a esta página</a>
+      </div>
+    </div>
+  </article>
+
+  <CtaBand
+    title="¿Te interesa este trabajo?"
+    description="Escríbenos para conversar sobre el proyecto, posibles alianzas o cómo sumarte."
+  />
+</BaseLayout>

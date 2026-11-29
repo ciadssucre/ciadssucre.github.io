@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+
+import { areas, mission, site, vision } from '../data/site';
+import condorCover from '../assets/projects/condor-esperanza/cover.jpg';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+);
+const featured = projects.filter((project) => project.data.featured).slice(0, 4);
+---
+
+<BaseLayout title="Inicio" description={site.description}>
+  <section class="hero-texture border-b border-line/70">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-24">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Chuquisaca · Bolivia</p>
+        <h1 class="mt-5 font-serif text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-[4.25rem]">
+          Desarrollo sostenible con raíces en Chuquisaca.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-ink/70">
+          Somos CIADS: una organización que trabaja junto a comunidades, jóvenes y mujeres para cuidar
+          los recursos naturales, defender los derechos y construir oportunidades.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/proyectos/"
+            class="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep"
+          >
+            Conoce nuestros proyectos
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a
+            href="/acerca-de/"
+            class="inline-flex items-center gap-2 rounded-full border border-forest/25 px-6 py-3 text-sm font-semibold text-forest transition hover:bg-sage/60"
+          >
+            Quiénes somos
+          </a>
+        </div>
+        <div class="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-moss">
+          <span>Medio ambiente</span>
+          <span aria-hidden="true">·</span>
+          <span>Derechos humanos</span>
+          <span aria-hidden="true">·</span>
+          <span>Agroecología</span>
+          <span aria-hidden="true">·</span>
+          <span>Género</span>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-4 rounded-[2.5rem] bg-sage/60" aria-hidden="true"></div>
+        <Image
+          src={condorCover}
+          alt="Cóndor andino con las alas extendidas"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-xl shadow-forest/20"
+          loading="eager"
+        />
+        <div class="absolute bottom-5 left-5 right-5 rounded-2xl bg-cream/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-5 sm:max-w-xs">
+          <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-clay">Campaña destacada</p>
+          <p class="mt-1 font-serif text-lg leading-snug text-ink">Permite continuar en vuelo al Cóndor Esperanza</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <SectionHeading
+      eyebrow="Nuestra razón de ser"
+      title="Trabajamos con las personas y con el territorio."
+      description="Somos una organización sin fines de lucro que prioriza el medio ambiente, la agroecología, los derechos humanos y la justicia de género en el área urbana y rural de Chuquisaca."
+    />
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <div class="rounded-[1.5rem] border border-line/80 bg-white/70 p-7 sm:p-9">
+        <span class="grid h-11 w-11 place-items-center rounded-full bg-sage text-forest">
+          <Icon name="leaf" class="h-5 w-5" />
+        </span>
+        <h3 class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-clay">Misión</h3>
+        <p class="mt-3 text-base leading-7 text-ink/70">{mission}</p>
+      </div>
+      <div class="rounded-[1.5rem] border border-line/80 bg-white/70 p-7 sm:p-9">
+        <span class="grid h-11 w-11 place-items-center rounded-full bg-sand text-clay">
+          <Icon name="sprout" class="h-5 w-5" />
+        </span>
+        <h3 class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-clay">Visión</h3>
+        <p class="mt-3 text-base leading-7 text-ink/70">{vision}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line/70 bg-white/50">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Lo que hacemos"
+          title="Proyectos que dejan huella."
+          description="Acciones de investigación, conservación y acompañamiento con comunidades de Chuquisaca."
+        />
+        <a
+          href="/proyectos/"
+          class="inline-flex shrink-0 items-center gap-2 self-start text-sm font-semibold text-forest transition hover:text-clay md:self-auto"
+        >
+          Ver todos los proyectos
+          <Icon name="arrow-up-right" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <SectionHeading
+      eyebrow="Áreas de trabajo"
+      title="Cuatro frentes, un mismo propósito."
+      align="center"
+    />
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        areas.map((area, index) => (
+          <div class="rounded-2xl border-t-2 border-forest/30 bg-cream p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-full bg-sage text-forest">
+                <Icon name={area.icon} class="h-5 w-5" />
+              </span>
+              <span class="font-serif text-3xl text-line">0{index + 1}</span>
+            </div>
+            <h3 class="mt-5 font-serif text-xl text-ink">{area.title}</h3>
+            <p class="mt-2 text-sm leading-6 text-ink/65">{area.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

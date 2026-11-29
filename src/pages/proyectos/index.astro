@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { site } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+);
+const initiatives = projects.filter((project) => project.data.type !== 'publicacion');
+const publications = projects.filter((project) => project.data.type === 'publicacion');
+---
+
+<BaseLayout
+  title="Proyectos"
+  description="Proyectos, campañas y publicaciones de CIADS en Chuquisaca: agua, conservación, derechos indígenas, agroecología y cambio climático."
+>
+  <section class="hero-texture border-b border-line/70">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Nuestro trabajo</p>
+      <h1 class="mt-5 max-w-3xl font-serif text-5xl leading-[1.08] text-ink sm:text-6xl">
+        Proyectos y publicaciones.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/70">
+        Cada iniciativa nace de una necesidad concreta de las comunidades. Aquí reunimos el trabajo en
+        ejecución, las campañas de conservación y los análisis que compartimos.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+    <SectionHeading
+      eyebrow="En curso y campañas"
+      title="Proyectos"
+      description="Investigación, agua, conservación y acompañamiento a comunidades."
+    />
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {initiatives.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  {
+    publications.length > 0 && (
+      <section class="border-y border-line/70 bg-white/50">
+        <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+          <SectionHeading
+            eyebrow="Análisis y difusión"
+            title="Publicaciones"
+            description="Textos que acompañan el debate ambiental y social de nuestro territorio."
+          />
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {publications.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    title="¿Tienes una idea o una necesidad?"
+    description={`Cuéntanos qué está pasando en tu comunidad. Podemos conversar sobre alianzas, proyectos y formas de apoyo. Escríbenos a ${site.email}.`}
+  />
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '¿Quieres sumarte o conocer más?',
+  description = 'Escríbenos y conversemos sobre nuestros proyectos, alianzas o formas de apoyar el trabajo en Chuquisaca.',
+} = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+  <div class="relative overflow-hidden rounded-[2rem] bg-forest px-6 py-12 text-cream sm:px-12 sm:py-16">
+    <div class="hero-texture absolute inset-0" aria-hidden="true"></div>
+    <div class="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Hablemos</p>
+        <h2 class="mt-3 font-serif text-3xl leading-tight sm:text-4xl">{title}</h2>
+        <p class="mt-4 text-base leading-7 text-cream/75">{description}</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
+        <a
+          href={site.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-forest transition hover:bg-gold"
+        >
+          <Icon name="message" class="h-4 w-4" />
+          WhatsApp
+        </a>
+        <a
+          href="/contacto/"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 px-6 py-3 text-sm font-semibold text-cream transition hover:border-cream hover:bg-cream/10"
+        >
+          Ver contacto
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
