@@ -1,0 +1,100 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-cream/90 backdrop-blur-md">
+  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+    <a href="/" class="group flex items-center gap-3" aria-label="CIADS, ir al inicio">
+      <span
+        class="grid h-10 w-10 place-items-center rounded-full bg-forest font-serif text-xl text-cream transition group-hover:bg-clay"
+      >
+        C
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-serif text-xl tracking-tight text-ink">CIADS</span>
+        <span class="mt-1 hidden text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-moss sm:block">
+          Sucre · Bolivia
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-4 py-2 text-sm font-medium transition',
+              isActive(item.href)
+                ? 'bg-sage/70 text-forest'
+                : 'text-ink/70 hover:bg-sand hover:text-ink',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-forest-deep sm:inline-flex"
+      >
+        <Icon name="message" class="h-4 w-4" />
+        Hablemos
+      </a>
+
+      <details class="group relative md:hidden">
+        <summary
+          class="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-line text-ink transition hover:bg-sand [&::-webkit-details-marker]:hidden"
+          aria-label="Abrir menú"
+        >
+          <Icon name="menu" class="h-5 w-5" />
+        </summary>
+        <div
+          class="absolute right-0 top-full mt-3 w-64 rounded-2xl border border-line bg-cream p-3 shadow-xl shadow-forest/10"
+        >
+          <nav class="flex flex-col" aria-label="Navegación móvil">
+            {
+              site.nav.map((item) => (
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={[
+                    'rounded-xl px-4 py-3 text-sm font-medium transition',
+                    isActive(item.href)
+                      ? 'bg-sage/70 text-forest'
+                      : 'text-ink/75 hover:bg-sand hover:text-ink',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-cream"
+            >
+              <Icon name="message" class="h-4 w-4" />
+              Escríbenos por WhatsApp
+            </a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

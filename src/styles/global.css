@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+
+  --color-ink: #18261d;
+  --color-forest: #234b35;
+  --color-forest-deep: #122b1c;
+  --color-moss: #6c7f5f;
+  --color-sage: #dde5d5;
+  --color-cream: #fbf8f1;
+  --color-sand: #f0e8d9;
+  --color-clay: #b85f43;
+  --color-gold: #d5a545;
+  --color-line: #d8d0c1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+}
+
+.hero-texture {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgb(213 165 69 / 0.16), transparent 32rem),
+    radial-gradient(circle at 85% 10%, rgb(108 127 95 / 0.18), transparent 28rem);
+}
+
+.prose-ciads {
+  color: #3d4b40;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.prose-ciads > * + * {
+  margin-top: 1.25rem;
+}
+
+.prose-ciads h2 {
+  margin-top: 2.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.prose-ciads h3 {
+  margin-top: 2rem;
+  color: var(--color-forest);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.prose-ciads h4 {
+  margin-top: 1.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.prose-ciads a {
+  color: var(--color-forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.prose-ciads a:hover {
+  color: var(--color-clay);
+}
+
+.prose-ciads ul,
+.prose-ciads ol {
+  padding-left: 1.4rem;
+}
+
+.prose-ciads ul {
+  list-style: disc;
+}
+
+.prose-ciads ol {
+  list-style: decimal;
+}
+
+.prose-ciads li + li {
+  margin-top: 0.45rem;
+}
+
+.prose-ciads blockquote {
+  border-left: 3px solid var(--color-gold);
+  padding-left: 1.25rem;
+  color: var(--color-forest);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.65;
+}
+
+.prose-ciads strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.prose-ciads hr {
+  margin-block: 2.5rem;
+  border-color: var(--color-line);
+}
