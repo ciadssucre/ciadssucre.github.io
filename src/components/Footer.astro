@@ -5,56 +5,26 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-forest-deep text-cream">
-  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-5">
-        <a href="/" class="flex items-center gap-3" aria-label="CIADS, ir al inicio">
-          <span class="grid h-11 w-11 place-items-center rounded-full bg-cream font-serif text-xl text-forest">
-            C
-          </span>
-          <span class="font-serif text-2xl">CIADS</span>
-        </a>
-        <p class="mt-5 max-w-sm text-sm leading-7 text-cream/70">
-          Centro de Iniciativas y Acción para el Desarrollo Sostenible. Trabajamos con comunidades de
-          Chuquisaca por un desarrollo justo y sostenible.
-        </p>
-        <div class="mt-6 flex items-center gap-3">
-          <a
-            href={site.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="grid h-10 w-10 place-items-center rounded-full border border-cream/20 text-cream/80 transition hover:border-gold hover:text-gold"
-            aria-label="CIADS en Facebook"
-          >
-            <Icon name="facebook" class="h-4 w-4" />
-          </a>
-          <a
-            href={site.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="grid h-10 w-10 place-items-center rounded-full border border-cream/20 text-cream/80 transition hover:border-gold hover:text-gold"
-            aria-label="CIADS en WhatsApp"
-          >
-            <Icon name="message" class="h-4 w-4" />
-          </a>
-          <a
-            href={`mailto:${site.email}`}
-            class="grid h-10 w-10 place-items-center rounded-full border border-cream/20 text-cream/80 transition hover:border-gold hover:text-gold"
-            aria-label="Escribir un correo a CIADS"
-          >
-            <Icon name="mail" class="h-4 w-4" />
-          </a>
-        </div>
-      </div>
+<footer class="bg-ink text-canvas">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
+    <div class="flex flex-col gap-6 border-b border-canvas/20 pb-8 sm:flex-row sm:items-end sm:justify-between">
+      <a href="/" class="font-display text-5xl leading-none tracking-[-0.03em] text-canvas" aria-label="CIADS, ir al inicio">
+        CIADS
+      </a>
+      <p class="max-w-md text-sm leading-6 text-canvas/60">
+        Centro de Iniciativas y Acción para el Desarrollo Sostenible. Trabajamos con comunidades de
+        Chuquisaca por un desarrollo justo y sostenible.
+      </p>
+    </div>
 
-      <div class="md:col-span-2">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Navegación</h2>
-        <ul class="mt-4 space-y-3 text-sm">
+    <div class="grid gap-10 pt-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-canvas">Navegación</h2>
+        <ul class="mt-4 space-y-2 text-sm">
           {
             site.nav.map((item) => (
               <li>
-                <a href={item.href} class="text-cream/70 transition hover:text-cream">
+                <a href={item.href} class="text-canvas/60 transition hover:text-canvas">
                   {item.label}
                 </a>
               </li>
@@ -63,42 +33,71 @@ const year = new Date().getFullYear();
         </ul>
       </div>
 
-      <div class="md:col-span-3">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Contacto</h2>
-        <ul class="mt-4 space-y-4 text-sm text-cream/70">
+      <div class="md:col-span-4">
+        <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-canvas">Contacto</h2>
+        <ul class="mt-4 space-y-3 text-sm text-canvas/60">
           <li class="flex gap-3">
-            <Icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <Icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-canvas/40" />
             <span>{site.address.street}<br />{site.address.city}, {site.address.country}</span>
           </li>
           <li class="flex gap-3">
-            <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-            <a href={`tel:${site.phoneHref}`} class="transition hover:text-cream">{site.phone}</a>
+            <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-canvas/40" />
+            <a href={`tel:${site.phoneHref}`} class="transition hover:text-canvas">{site.phone}</a>
           </li>
           <li class="flex gap-3">
-            <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-            <a href={`mailto:${site.email}`} class="break-all transition hover:text-cream">{site.email}</a>
+            <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-canvas/40" />
+            <a href={`mailto:${site.email}`} class="break-all transition hover:text-canvas">{site.email}</a>
           </li>
         </ul>
       </div>
 
-      <div class="md:col-span-2">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Apoya</h2>
-        <p class="mt-4 text-sm leading-6 text-cream/70">
+      <div class="md:col-span-4">
+        <h2 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-canvas">Apoya</h2>
+        <p class="mt-4 max-w-xs text-sm leading-6 text-canvas/60">
           Súmate a nuestras campañas o comparte nuestro trabajo.
         </p>
         <a
           href={site.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-cream"
+          class="mt-5 inline-flex items-center gap-2 border-b border-canvas/50 pb-1 text-sm font-bold text-canvas transition hover:border-canvas hover:text-canvas/70"
         >
           Escríbenos
           <Icon name="arrow-up-right" class="h-4 w-4" />
         </a>
+        <div class="mt-6 flex items-center gap-2">
+          <a
+            href={site.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="grid h-9 w-9 place-items-center border border-canvas/25 text-canvas/70 transition hover:border-canvas hover:text-canvas"
+            aria-label="CIADS en Facebook"
+          >
+            <Icon name="facebook" class="h-4 w-4" />
+          </a>
+          <a
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="grid h-9 w-9 place-items-center border border-canvas/25 text-canvas/70 transition hover:border-canvas hover:text-canvas"
+            aria-label="CIADS en WhatsApp"
+          >
+            <Icon name="message" class="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            class="grid h-9 w-9 place-items-center border border-canvas/25 text-canvas/70 transition hover:border-canvas hover:text-canvas"
+            aria-label="Escribir un correo a CIADS"
+          >
+            <Icon name="mail" class="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-cream/15 pt-6 text-xs text-cream/50 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      class="mt-12 flex flex-col gap-2 border-t border-canvas/20 pt-6 text-[0.7rem] uppercase tracking-[0.08em] text-canvas/45 sm:flex-row sm:items-center sm:justify-between"
+    >
       <p>© {year} CIADS · Sucre, Bolivia</p>
       <p>Hecho con cuidado por y para las comunidades de Chuquisaca.</p>
     </div>
