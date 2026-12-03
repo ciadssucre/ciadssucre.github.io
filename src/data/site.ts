@@ -24,6 +24,16 @@ export const site = {
   ],
 };
 
+/*
+ * Crédito del sitio. Cuando el portafolio esté publicado, basta con completar
+ * `url` y el nombre pasará a ser un enlace automáticamente.
+ */
+export const developer = {
+  label: 'Built by',
+  name: 'dev.pablosc',
+  url: '',
+};
+
 export const mission =
   'Accionar rescatando iniciativas de desarrollo sostenible, valores étnico-culturales con criterio de preservación de los recursos naturales, justicia de género generacional y uso de tecnologías adecuadas, con gestión gerencial de programas y proyectos.';
 
