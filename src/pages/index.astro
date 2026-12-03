@@ -56,37 +56,41 @@ const areaAccents = [
         />
         <div class="absolute inset-0 bg-ink/55" aria-hidden="true"></div>
 
-        <div class="relative mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
-          <div class="lg:col-span-8">
-            <p class="eyebrow hero-rise text-clay">Organización sin fines de lucro</p>
-            <h1
-              class="hero-rise mt-5 font-display text-[2.9rem] leading-[0.97] tracking-[-0.03em] text-canvas sm:text-[4.25rem] lg:text-[5.25rem]"
-              style="--hero-delay: 60ms"
-            >
-              Desarrollo sostenible con raíces en Chuquisaca.
-            </h1>
-          </div>
-          <div class="lg:col-span-4 lg:border-l lg:border-canvas/40 lg:pl-8">
-            <p
-              class="hero-rise font-body text-lg leading-8 text-canvas/90"
-              style="--hero-delay: 140ms"
-            >
-              Somos CIADS: una organización que trabaja junto a comunidades, jóvenes y mujeres para cuidar
-              los recursos naturales, defender los derechos y construir oportunidades.
-            </p>
-            <div
-              class="hero-rise mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col"
-              style="--hero-delay: 220ms"
-            >
-              <a href="/proyectos/" class="btn btn-inverse">
-                Conoce nuestros proyectos
-                <Icon name="arrow-right" class="h-4 w-4" />
-              </a>
-              <a href="/acerca-de/" class="btn btn-inverse-outline">Quiénes somos</a>
+        <div
+          class="relative mx-auto flex min-h-[68svh] max-w-7xl flex-col justify-between gap-10 px-5 py-12 sm:min-h-[74svh] sm:px-8 sm:py-16 lg:min-h-[84svh] lg:py-20"
+        >
+          <div class="grid flex-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div class="lg:col-span-8">
+              <p class="eyebrow hero-rise text-clay">Organización sin fines de lucro</p>
+              <h1
+                class="hero-rise mt-5 font-display text-[2.9rem] leading-[0.97] tracking-[-0.03em] text-canvas sm:text-[4.25rem] lg:text-[5.25rem]"
+                style="--hero-delay: 60ms"
+              >
+                Desarrollo sostenible con raíces en Chuquisaca.
+              </h1>
+            </div>
+            <div class="lg:col-span-4 lg:border-l lg:border-canvas/40 lg:pl-8">
+              <p
+                class="hero-rise font-body text-lg leading-8 text-canvas/90"
+                style="--hero-delay: 140ms"
+              >
+                Somos CIADS: una organización que trabaja junto a comunidades, jóvenes y mujeres para cuidar
+                los recursos naturales, defender los derechos y construir oportunidades.
+              </p>
+              <div
+                class="hero-rise mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col"
+                style="--hero-delay: 220ms"
+              >
+                <a href="/proyectos/" class="btn btn-inverse">
+                  Conoce nuestros proyectos
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+                <a href="/acerca-de/" class="btn btn-inverse-outline">Quiénes somos</a>
+              </div>
             </div>
           </div>
 
-          <p class="hero-rise text-[0.6rem] uppercase tracking-[0.1em] text-canvas/60 lg:col-span-12" style="--hero-delay: 300ms">
+          <p class="hero-rise text-[0.6rem] uppercase tracking-[0.1em] text-canvas/60" style="--hero-delay: 300ms">
             Salar de Uyuni, Bolivia · Diego Delso / CC BY-SA 4.0
           </p>
         </div>
@@ -121,21 +125,25 @@ const areaAccents = [
         <a
           href={projectHref(coverStory)}
           data-reveal
-          class="group mt-8 flex flex-col gap-5 border-b border-hairline pb-8 sm:flex-row sm:items-center"
+          class="group mt-8 grid gap-6 border-b border-hairline pb-10 lg:grid-cols-12 lg:items-center lg:gap-8"
         >
-          <div class="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-canvas-soft sm:w-2/5">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-canvas-soft lg:col-span-7">
             {coverStory.data.cover && (
               <Image
                 src={coverStory.data.cover}
                 alt={coverStory.data.coverAlt ?? coverStory.data.title}
-                widths={[480, 720, 960]}
-                sizes="(min-width: 640px) 40vw, 100vw"
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 1024px) 58vw, 100vw"
                 class="img-zoom h-full w-full object-cover"
                 loading="lazy"
               />
             )}
+            <span class="absolute left-0 top-0 inline-flex items-center gap-2 bg-ink/90 px-3 py-2 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-canvas">
+              <Icon name={coverStory.data.type === 'campana' ? 'leaf' : 'book'} class="h-3.5 w-3.5" />
+              {coverStory.data.type === 'campana' ? 'Campaña destacada' : 'Historia destacada'}
+            </span>
           </div>
-          <div class="min-w-0">
+          <div class="lg:col-span-5">
             <div class="flex flex-wrap items-center gap-x-2 text-[0.65rem] font-bold uppercase tracking-[0.12em]">
               <span class="text-clay">
                 {projectTypeLabel(coverStory.data.type)} · {coverStory.data.category}
@@ -145,14 +153,14 @@ const areaAccents = [
                 {[coverStory.data.location, coverStory.data.year].filter(Boolean).join(' · ')}
               </span>
             </div>
-            <h3 class="mt-3 font-display text-[1.75rem] leading-[1.15] text-ink group-hover:underline [text-underline-offset:4px] sm:text-[2.25rem]">
+            <h3 class="mt-3 font-display text-[2.1rem] leading-[1.04] tracking-[-0.02em] text-ink group-hover:underline [text-underline-offset:5px] sm:text-[2.6rem]">
               {coverStory.data.title}
             </h3>
-            <p class="mt-2 max-w-2xl line-clamp-2 font-body text-base leading-7 text-body">
+            <p class="mt-3 max-w-xl font-body text-[1.05rem] leading-7 text-ink-soft">
               {coverStory.data.summary}
             </p>
-            <span class="link-rule mt-4 text-ink">
-              Leer la historia
+            <span class="btn btn-outline mt-6 group-hover:bg-ink group-hover:text-canvas">
+              {coverStory.data.type === 'campana' ? 'Conocer la campaña' : 'Leer la historia'}
               <Icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
             </span>
           </div>
