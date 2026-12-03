@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+import heroImage from '../assets/hero-bolivia.jpg';
 import SectionHeading from '../components/SectionHeading.astro';
 import ContextBand from '../components/ContextBand.astro';
+import PhotoMosaic from '../components/PhotoMosaic.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 
@@ -41,34 +43,51 @@ const areaAccents = [
         <p>Desde las comunidades</p>
       </div>
 
-      <div class="grid gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
-        <div class="lg:col-span-8">
-          <p class="eyebrow hero-rise text-clay">Organización sin fines de lucro</p>
-          <h1
-            class="hero-rise mt-5 font-display text-[2.9rem] leading-[0.97] tracking-[-0.03em] text-ink sm:text-[4.25rem] lg:text-[5.25rem]"
-            style="--hero-delay: 60ms"
-          >
-            Desarrollo sostenible con raíces en Chuquisaca.
-          </h1>
-        </div>
-        <div class="lg:col-span-4 lg:border-l lg:border-hairline lg:pl-8">
-          <p
-            class="hero-rise font-body text-lg leading-8 text-ink-soft"
-            style="--hero-delay: 140ms"
-          >
-            Somos CIADS: una organización que trabaja junto a comunidades, jóvenes y mujeres para cuidar
-            los recursos naturales, defender los derechos y construir oportunidades.
-          </p>
-          <div
-            class="hero-rise mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col"
-            style="--hero-delay: 220ms"
-          >
-            <a href="/proyectos/" class="btn">
-              Conoce nuestros proyectos
-              <Icon name="arrow-right" class="h-4 w-4" />
-            </a>
-            <a href="/acerca-de/" class="btn-outline">Quiénes somos</a>
+      <div class="relative overflow-hidden bg-ink">
+        <Image
+          src={heroImage}
+          alt="Salar de Uyuni al amanecer, Bolivia"
+          widths={[1080, 1600, 2000]}
+          sizes="100vw"
+          class="absolute inset-0 h-full w-full object-cover"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-ink/55" aria-hidden="true"></div>
+
+        <div class="relative grid gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
+          <div class="lg:col-span-8">
+            <p class="eyebrow hero-rise text-clay">Organización sin fines de lucro</p>
+            <h1
+              class="hero-rise mt-5 font-display text-[2.9rem] leading-[0.97] tracking-[-0.03em] text-canvas sm:text-[4.25rem] lg:text-[5.25rem]"
+              style="--hero-delay: 60ms"
+            >
+              Desarrollo sostenible con raíces en Chuquisaca.
+            </h1>
           </div>
+          <div class="lg:col-span-4 lg:border-l lg:border-canvas/40 lg:pl-8">
+            <p
+              class="hero-rise font-body text-lg leading-8 text-canvas/90"
+              style="--hero-delay: 140ms"
+            >
+              Somos CIADS: una organización que trabaja junto a comunidades, jóvenes y mujeres para cuidar
+              los recursos naturales, defender los derechos y construir oportunidades.
+            </p>
+            <div
+              class="hero-rise mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col"
+              style="--hero-delay: 220ms"
+            >
+              <a href="/proyectos/" class="btn btn-inverse">
+                Conoce nuestros proyectos
+                <Icon name="arrow-right" class="h-4 w-4" />
+              </a>
+              <a href="/acerca-de/" class="btn btn-inverse-outline">Quiénes somos</a>
+            </div>
+          </div>
+
+          <p class="hero-rise text-[0.6rem] uppercase tracking-[0.1em] text-canvas/60 lg:col-span-12" style="--hero-delay: 300ms">
+            Salar de Uyuni, Bolivia · Diego Delso / CC BY-SA 4.0
+          </p>
         </div>
       </div>
     </div>
@@ -260,6 +279,9 @@ const areaAccents = [
 
   <!-- Contexto general: ONG y medio ambiente -->
   <ContextBand />
+
+  <!-- Memoria visual -->
+  <PhotoMosaic />
 
   <!-- Archivo -->
   {

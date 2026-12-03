@@ -6,6 +6,12 @@ type: publicacion
 status: archivo
 year: 2013
 location: "Bolivia"
+cover: ../../assets/projects/tipnis/cover.jpg
+coverAlt: "Sendero entre árboles del bosque del Territorio Indígena y Parque Nacional Isiboro Sécure"
+credit: "Fotografías: Fernando Locatelli, CC BY 3.0, vía Wikimedia Commons."
+gallery:
+  - src: ../../assets/projects/tipnis/rio-secure.jpg
+    alt: "Río Secure dentro del territorio del TIPNIS"
 featured: false
 order: 7
 ---

@@ -27,6 +27,8 @@ Los tokens viven en `src/styles/global.css`; no se hardcodean colores en los com
   ocre (semilla) y azul (enlace). Nunca por degradados ni por sombras.
 - El movimiento acompaña la lectura: entradas escalonadas, reglas que se dibujan
   y microfeedback en botones. Nunca estorba ni se repite en elementos frecuentes.
+- La portada admite una foto a sangre con una capa plana de tinta al 55 % para
+  sostener el titular en blanco. Es la única excepción al lienzo claro.
 
 ---
 
@@ -117,6 +119,12 @@ Principios:
 - **Ficha lateral**: fondo `canvas-soft`, borde superior de 2 px negro, sin radio.
 - **Banda de contexto**: fondo `sand`, tarjetas con regla superior de 2 px en el acento
   correspondiente, viñeta serif y viñetas de proceso numeradas.
+- **Portada con foto**: imagen a sangre, capa plana `bg-ink/55`, titular serif blanco,
+  botones inverse y crédito de la foto en versalitas al final del bloque.
+- **Memoria visual**: grilla de seis fotografías del archivo con regla superior de 1 px,
+  etiqueta en terracota y zoom contenido solo con puntero fino.
+- **Créditos de imagen**: línea de metadatos bajo la foto de cabecera de cada entrada;
+  toda imagen con licencia que lo exige lleva autor y licencia.
 - **Reveal**: bloques con `data-reveal` entran con opacidad y 16 px de elevación;
   los grupos usan `--reveal-delay` de 60–80 ms entre elementos.
 

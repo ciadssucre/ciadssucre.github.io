@@ -77,16 +77,21 @@ const href = projectHref(project);
 
       {
         project.data.cover && (
-          <div class="mt-10 overflow-hidden bg-canvas-soft">
-            <Image
-              src={project.data.cover}
-              alt={project.data.coverAlt ?? project.data.title}
-              widths={[720, 1080, 1440, 1920]}
-              sizes="(min-width: 1280px) 1280px, 100vw"
-              class="aspect-[16/9] w-full object-cover"
-              loading="eager"
-            />
-          </div>
+          <>
+            <div class="mt-10 overflow-hidden bg-canvas-soft">
+              <Image
+                src={project.data.cover}
+                alt={project.data.coverAlt ?? project.data.title}
+                widths={[720, 1080, 1440, 1920]}
+                sizes="(min-width: 1280px) 1280px, 100vw"
+                class="aspect-[16/9] w-full object-cover"
+                loading="eager"
+              />
+            </div>
+            {project.data.credit && (
+              <p class="mt-2 text-[0.65rem] leading-5 text-body">{project.data.credit}</p>
+            )}
+          </>
         )
       }
 
@@ -159,13 +164,13 @@ const href = projectHref(project);
             <h2 class="font-display text-3xl text-ink">Galería</h2>
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {project.data.gallery.map((item) => (
-                <div class="overflow-hidden bg-canvas-soft">
+                <div class="group overflow-hidden bg-canvas-soft">
                   <Image
                     src={item.src}
                     alt={item.alt}
                     widths={[400, 640, 900]}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    class="aspect-[4/3] w-full object-cover transition duration-500 hover:opacity-90"
+                    class="img-zoom aspect-[4/3] w-full object-cover"
                     loading="lazy"
                   />
                 </div>
