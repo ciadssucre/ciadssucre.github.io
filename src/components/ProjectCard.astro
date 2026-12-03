@@ -5,14 +5,19 @@ import { projectHref, projectSlug, projectTypeLabel, type Project } from '../lib
 
 interface Props {
   project: Project;
+  index?: number;
 }
 
-const { project } = Astro.props;
+const { project, index = 0 } = Astro.props;
 const href = projectHref(project);
 const typeLabel = projectTypeLabel(project.data.type);
 ---
 
-<article class="group flex h-full flex-col">
+<article
+  data-reveal
+  style={`--reveal-delay: ${(index % 3) * 70}ms`}
+  class="group flex h-full flex-col"
+>
   <a href={href} class="flex h-full flex-col">
     <div class="relative aspect-[4/3] overflow-hidden bg-canvas-soft">
       {
@@ -22,7 +27,7 @@ const typeLabel = projectTypeLabel(project.data.type);
             alt={project.data.coverAlt ?? project.data.title}
             widths={[400, 640, 900]}
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            class="h-full w-full object-cover transition duration-500 group-hover:opacity-90"
+            class="img-zoom h-full w-full object-cover"
             loading="lazy"
             decoding="async"
           />
@@ -36,7 +41,7 @@ const typeLabel = projectTypeLabel(project.data.type);
 
     <div class="flex flex-1 flex-col border-t border-hairline pt-4">
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-ink">
-        <span>{project.data.category}</span>
+        <span class="text-clay">{project.data.category}</span>
         <span class="text-body" aria-hidden="true">/</span>
         <span class="text-body">{typeLabel}</span>
         {project.data.year && <><span class="text-body" aria-hidden="true">/</span><span class="text-body">{project.data.year}</span></>}

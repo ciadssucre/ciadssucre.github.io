@@ -2,7 +2,9 @@
 
 /* ==========================================================================
    CIADS — sistema editorial inspirado en WIRED (awesome-design-md)
-   Lienzo blanco, tinta negra, tipografía serif de revista y reglas de 1 px.
+   Adaptación andina: lienzo blanco/crema, tinta negra, serif de revista,
+   reglas de 1 px y acentos tierra (terracota, queñua, ocre).
+   Sin degradados, sin sombras, sin radios.
    ========================================================================== */
 
 @theme {
@@ -11,7 +13,7 @@
   --font-body: "Lora Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* Paleta de marca */
+  /* Neutrales */
   --color-ink: #000000;
   --color-ink-soft: #1a1a1a;
   --color-body: #6f6f6f;
@@ -19,6 +21,19 @@
   --color-canvas: #ffffff;
   --color-canvas-soft: #f5f5f5;
   --color-link: #057dbc;
+
+  /* Acentos tierra */
+  --color-clay: #b4552f;
+  --color-clay-soft: #f6e9e1;
+  --color-forest: #2f5d50;
+  --color-forest-soft: #e8efea;
+  --color-ochre: #96671e;
+  --color-ochre-soft: #f7efdf;
+  --color-sand: #f5f0e8;
+
+  /* Curvas de movimiento (ver DESIGN.md §6) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -32,6 +47,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    touch-action: manipulation;
   }
 
   h1,
@@ -40,10 +56,12 @@
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.015em;
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
   }
 
   ::selection {
-    background-color: var(--color-ink);
+    background-color: var(--color-clay);
     color: var(--color-canvas);
   }
 
@@ -75,20 +93,37 @@
   }
 
   /* Botones rectangulares, sin radios: firma del sistema */
-  .btn {
+  .btn,
+  .btn-outline,
+  .btn-inverse,
+  .btn-inverse-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border: 1px solid var(--color-ink);
-    background-color: var(--color-ink);
-    color: var(--color-canvas);
     padding: 0.8rem 1.4rem;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      transform 140ms var(--ease-out);
+  }
+
+  .btn:active,
+  .btn-outline:active,
+  .btn-inverse:active,
+  .btn-inverse-outline:active {
+    transform: scale(0.97);
+  }
+
+  .btn {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
   }
 
   .btn:hover {
@@ -97,19 +132,8 @@
   }
 
   .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border: 1px solid var(--color-ink);
     background-color: transparent;
     color: var(--color-ink);
-    padding: 0.8rem 1.4rem;
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    transition: background-color 150ms ease, color 150ms ease;
   }
 
   .btn-outline:hover {
@@ -152,12 +176,109 @@
     letter-spacing: 0.02em;
     border-bottom: 1px solid var(--color-ink);
     padding-bottom: 0.15rem;
-    transition: color 150ms ease, border-color 150ms ease;
+    transition:
+      color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
   }
 
   .link-rule:hover {
     color: var(--color-body);
     border-color: var(--color-body);
+  }
+
+  /* Zoom de imagen: solo con puntero fino, nunca en táctil */
+  .img-zoom {
+    transition:
+      transform 600ms var(--ease-out),
+      opacity 300ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .img-zoom {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+  }
+
+  /* Regla que se dibuja al entrar en viewport */
+  .draw-rule {
+    transform-origin: left center;
+  }
+
+  .js .draw-rule {
+    transform: scaleX(0);
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .js .draw-rule.is-visible {
+    transform: scaleX(1);
+  }
+
+  /* Reveal escalonado. Sin JS todo se muestra tal cual. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 520ms var(--ease-out),
+      transform 520ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Entrada de portada: primera vez, puede tener un poco más de presencia */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-rise {
+    animation: hero-rise 620ms var(--ease-out) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+}
+
+/* Accesibilidad: menos movimiento, pero los fundidos siguen explicando el cambio */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+
+  .js .draw-rule {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+
+  .img-zoom,
+  .group:hover .img-zoom {
+    transform: none;
+  }
+
+  .hero-rise {
+    animation: hero-fade 200ms ease both;
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 
@@ -232,7 +353,7 @@
 }
 
 .prose-ciads blockquote {
-  border-left: 2px solid var(--color-ink);
+  border-left: 2px solid var(--color-clay);
   padding-left: 1.25rem;
   color: var(--color-ink);
   font-family: var(--font-display);

@@ -15,13 +15,14 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
 >
   <section class="border-b border-hairline">
     <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-      <p class="eyebrow text-ink">Nuestra historia</p>
+      <p class="eyebrow text-clay">Nuestra historia</p>
       <h1
-        class="mt-5 max-w-4xl font-display text-[2.9rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.5rem]"
+        class="hero-rise mt-5 max-w-4xl font-display text-[2.9rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.5rem]"
+        style="--hero-delay: 60ms"
       >
         Personas, territorio y futuro.
       </h1>
-      <p class="mt-6 max-w-2xl font-body text-lg leading-8 text-ink-soft">
+      <p class="hero-rise mt-6 max-w-2xl font-body text-lg leading-8 text-ink-soft" style="--hero-delay: 140ms">
         El Centro de Iniciativas y Acción para el Desarrollo Sostenible nació de un proceso de reflexión
         sobre el contexto social, económico y cultural de Chuquisaca.
       </p>
@@ -30,18 +31,18 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
 
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
     <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div class="overflow-hidden bg-canvas-soft">
+      <div class="group overflow-hidden bg-canvas-soft">
         <Image
           src={campoImage}
           alt="Cultivos en el Centro Piloto de Sirichaca"
           widths={[640, 960, 1280]}
           sizes="(min-width: 1024px) 50vw, 100vw"
-          class="aspect-[4/3] w-full object-cover"
+          class="img-zoom aspect-[4/3] w-full object-cover"
           loading="lazy"
         />
       </div>
-      <div>
-        <p class="eyebrow text-ink">Quiénes somos</p>
+      <div data-reveal>
+        <p class="eyebrow text-clay">Quiénes somos</p>
         <h2 class="mt-4 font-display text-[2rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.6rem]">
           Una organización de personas naturales y jurídicas.
         </h2>
@@ -58,21 +59,23 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
     </div>
   </section>
 
-  <section class="border-y border-hairline bg-canvas-soft">
+  <section class="border-y border-hairline bg-forest-soft">
     <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
-      <SectionHeading eyebrow="Nuestro norte" title="Misión y visión" />
+      <div data-reveal>
+        <SectionHeading eyebrow="Nuestro norte" eyebrowClass="text-forest" title="Misión y visión" />
+      </div>
       <div class="mt-10 grid gap-8 md:grid-cols-2">
-        <div class="border-t-2 border-ink pt-5">
+        <div data-reveal class="border-t-2 border-clay pt-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink">Misión</h3>
-            <Icon name="leaf" class="h-4 w-4 text-body" />
+            <h3 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-clay">Misión</h3>
+            <Icon name="leaf" class="h-4 w-4 text-clay" />
           </div>
           <p class="mt-4 font-body text-[1.05rem] leading-7 text-ink-soft">{mission}</p>
         </div>
-        <div class="border-t-2 border-ink pt-5">
+        <div data-reveal style="--reveal-delay: 70ms" class="border-t-2 border-forest pt-5">
           <div class="flex items-center justify-between">
-            <h3 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink">Visión</h3>
-            <Icon name="sprout" class="h-4 w-4 text-body" />
+            <h3 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-forest">Visión</h3>
+            <Icon name="sprout" class="h-4 w-4 text-forest" />
           </div>
           <p class="mt-4 font-body text-[1.05rem] leading-7 text-ink-soft">{vision}</p>
         </div>
@@ -83,15 +86,26 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
     <SectionHeading
       eyebrow="Áreas de trabajo"
+      eyebrowClass="text-clay"
       title="Trabajamos donde hay necesidad y oportunidad."
     />
     <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {
-        areas.map((area) => (
-          <div class="border-t border-ink/25 pt-4">
+        areas.map((area, index) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${index * 70}ms`}
+            class:list={[
+              'border-t-2 pt-4',
+              index % 2 === 0 ? 'border-t-clay' : 'border-t-forest',
+            ]}
+          >
             <div class="flex items-center justify-between">
               <h3 class="font-display text-xl leading-tight text-ink">{area.title}</h3>
-              <Icon name={area.icon} class="h-5 w-5 text-ink" />
+              <Icon
+                name={area.icon}
+                class:list={['h-5 w-5', index % 2 === 0 ? 'text-clay' : 'text-forest']}
+              />
             </div>
             <p class="mt-2 font-body text-sm leading-6 text-body">{area.description}</p>
           </div>

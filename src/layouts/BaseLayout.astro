@@ -24,6 +24,10 @@ const { title, description, image, type, noindex } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <SEO title={title} description={description} image={image} type={type} noindex={noindex} />
   </head>
   <body class="flex min-h-screen flex-col">
@@ -40,3 +44,25 @@ const { title, description, image, type, noindex } = Astro.props;
     <Footer />
   </body>
 </html>
+
+<script>
+  // Reveal escalonado: solo marca los elementos visibles; el movimiento vive en CSS.
+  const targets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-rule]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach((element) => element.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 },
+    );
+    targets.forEach((element) => observer.observe(element));
+  }
+</script>

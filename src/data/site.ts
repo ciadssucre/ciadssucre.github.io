@@ -62,3 +62,41 @@ export const projectTypes = {
   publicacion: 'Publicación',
   campana: 'Campaña',
 } as const;
+
+/*
+ * Texto general y contextual: explica el papel de las organizaciones civiles y
+ * el trabajo socioambiental sin atribuir cifras ni logros institucionales.
+ */
+export const contextNotes = [
+  {
+    icon: 'users',
+    accent: 'clay' as const,
+    label: 'Sociedad civil',
+    title: 'Organizarse también es una forma de cuidar',
+    body:
+      'Una organización no gubernamental es una asociación de personas que decide actuar fuera del Estado y sin fines de lucro. Su papel es abrir preguntas, acompañar procesos y mantener los derechos y el territorio en la conversación pública.',
+  },
+  {
+    icon: 'leaf',
+    accent: 'forest' as const,
+    label: 'Medio ambiente',
+    title: 'Lo ambiental es lo cotidiano',
+    body:
+      'El agua, el suelo, los bosques y la biodiversidad no son un tema aparte: sostienen la alimentación, la salud y la economía de las comunidades. Cuidarlos exige mirar juntas la ciudad y el campo.',
+  },
+  {
+    icon: 'sprout',
+    accent: 'ochre' as const,
+    label: 'Territorio',
+    title: 'Ningún cambio es obra de una sola persona',
+    body:
+      'Los procesos que duran surgen de alianzas entre vecinos, productores, escuelas, jóvenes y autoridades. Escuchar, compartir información y decidir en conjunto es parte del trabajo.',
+  },
+];
+
+export const contextSteps = [
+  { title: 'Escuchar', body: 'Partir de lo que la comunidad ya sabe y necesita.' },
+  { title: 'Documentar', body: 'Convertir la experiencia en información compartible.' },
+  { title: 'Acompañar', body: 'Formar y articular con quienes ya trabajan en el territorio.' },
+  { title: 'Incidir', body: 'Llevar esos aprendizajes a decisiones y políticas.' },
+];

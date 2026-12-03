@@ -1,18 +1,19 @@
 ---
 interface Props {
   eyebrow?: string;
+  eyebrowClass?: string;
   title: string;
   description?: string;
   align?: 'left' | 'center';
 }
 
-const { eyebrow, title, description, align = 'left' } = Astro.props;
+const { eyebrow, eyebrowClass = 'text-ink', title, description, align = 'left' } = Astro.props;
 ---
 
 <div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']}>
   {
     eyebrow && (
-      <p class:list={['eyebrow text-ink', align === 'center' && 'justify-center']}>
+      <p class:list={['eyebrow', eyebrowClass, align === 'center' && 'justify-center']}>
         {eyebrow}
       </p>
     )
