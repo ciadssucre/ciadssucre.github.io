@@ -8,6 +8,8 @@ location: "PIO Angola, Marka Tarabuco, Yampara Suyu, Chuquisaca"
 cover: ../../assets/projects/agua/cover.jpg
 coverAlt: "Comunidad rural del PIO Angola, Marka Tarabuco y Yampara Suyu"
 gallery:
+  - src: ../../assets/projects/agua/img-5955.jpg
+    alt: "Vertiente de agua entre muros de piedra en la comunidad del PIO Angola"
   - src: ../../assets/projects/agua/comunidad.png
     alt: "Registro de la comunidad y sus fuentes de agua"
   - src: ../../assets/projects/agua/familias.jpg
