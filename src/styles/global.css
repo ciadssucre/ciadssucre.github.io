@@ -1,19 +1,39 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+/* ==========================================================================
+   CIADS — sistema editorial inspirado en WIRED (awesome-design-md)
+   Adaptación andina: lienzo blanco/crema, tinta negra, serif de revista,
+   reglas de 1 px y acentos tierra (terracota, queñua, ocre).
+   Sin degradados, sin sombras, sin radios.
+   ========================================================================== */
 
-  --color-ink: #18261d;
-  --color-forest: #234b35;
-  --color-forest-deep: #122b1c;
-  --color-moss: #6c7f5f;
-  --color-sage: #dde5d5;
-  --color-cream: #fbf8f1;
-  --color-sand: #f0e8d9;
-  --color-clay: #b85f43;
-  --color-gold: #d5a545;
-  --color-line: #d8d0c1;
+@theme {
+  --font-display: "Playfair Display Variable", "Times New Roman", Georgia, serif;
+  --font-serif: "Playfair Display Variable", "Times New Roman", Georgia, serif;
+  --font-body: "Lora Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Neutrales */
+  --color-ink: #000000;
+  --color-ink-soft: #1a1a1a;
+  --color-body: #6f6f6f;
+  --color-hairline: #e0e0e0;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #f5f5f5;
+  --color-link: #057dbc;
+
+  /* Acentos tierra */
+  --color-clay: #b4552f;
+  --color-clay-soft: #f6e9e1;
+  --color-forest: #2f5d50;
+  --color-forest-soft: #e8efea;
+  --color-ochre: #96671e;
+  --color-ochre-soft: #f7efdf;
+  --color-sand: #f5f0e8;
+
+  /* Curvas de movimiento (ver DESIGN.md §6) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -22,61 +42,272 @@
   }
 
   body {
-    background-color: var(--color-cream);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    touch-action: manipulation;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    scroll-margin-top: 6rem;
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-ink);
+    background-color: var(--color-clay);
+    color: var(--color-canvas);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-clay);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 }
 
-.hero-texture {
-  background-image:
-    radial-gradient(circle at 15% 20%, rgb(213 165 69 / 0.16), transparent 32rem),
-    radial-gradient(circle at 85% 10%, rgb(108 127 95 / 0.18), transparent 28rem);
+@layer components {
+  /* Etiqueta de sección: sans, mayúsculas, con regla corta encima */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: block;
+    width: 1.75rem;
+    height: 1px;
+    background-color: currentColor;
+  }
+
+  /* Botones rectangulares, sin radios: firma del sistema */
+  .btn,
+  .btn-outline,
+  .btn-inverse,
+  .btn-inverse-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-ink);
+    padding: 0.8rem 1.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      transform 140ms var(--ease-out);
+  }
+
+  .btn:active,
+  .btn-outline:active,
+  .btn-inverse:active,
+  .btn-inverse-outline:active {
+    transform: scale(0.97);
+  }
+
+  .btn {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  .btn:hover {
+    background-color: var(--color-ink-soft);
+    border-color: var(--color-ink-soft);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+  }
+
+  .btn-inverse {
+    border-color: var(--color-canvas);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  .btn-inverse:hover {
+    background-color: var(--color-canvas-soft);
+    border-color: var(--color-canvas-soft);
+    color: var(--color-ink);
+  }
+
+  .btn-inverse-outline {
+    border-color: rgb(255 255 255 / 0.45);
+    background-color: transparent;
+    color: var(--color-canvas);
+  }
+
+  .btn-inverse-outline:hover {
+    border-color: var(--color-canvas);
+    background-color: rgb(255 255 255 / 0.1);
+    color: var(--color-canvas);
+  }
+
+  /* Enlace de texto con subrayado fino, estilo revista */
+  .link-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--color-ink);
+    padding-bottom: 0.15rem;
+    transition:
+      color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
+  }
+
+  .link-rule:hover {
+    color: var(--color-body);
+    border-color: var(--color-body);
+  }
+
+  /* Zoom de imagen: solo con puntero fino, nunca en táctil */
+  .img-zoom {
+    transition:
+      transform 600ms var(--ease-out),
+      opacity 300ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .img-zoom {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+  }
+
+  /* Regla que se dibuja al entrar en viewport */
+  .draw-rule {
+    transform-origin: left center;
+  }
+
+  .js .draw-rule {
+    transform: scaleX(0);
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .js .draw-rule.is-visible {
+    transform: scaleX(1);
+  }
+
+  /* Reveal escalonado. Sin JS todo se muestra tal cual. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 520ms var(--ease-out),
+      transform 520ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Entrada de portada: primera vez, puede tener un poco más de presencia */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-rise {
+    animation: hero-rise 620ms var(--ease-out) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
 }
 
+/* Accesibilidad: menos movimiento, pero los fundidos siguen explicando el cambio */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+
+  .js .draw-rule {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+
+  .img-zoom,
+  .group:hover .img-zoom {
+    transform: none;
+  }
+
+  .hero-rise {
+    animation: hero-fade 200ms ease both;
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Cuerpo editorial de artículos y publicaciones */
 .prose-ciads {
-  color: #3d4b40;
-  font-size: 1.0625rem;
-  line-height: 1.85;
+  color: #1a1a1a;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  letter-spacing: 0.002em;
 }
 
 .prose-ciads > * + * {
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
 }
 
 .prose-ciads h2 {
   margin-top: 2.75rem;
   color: var(--color-ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.65rem, 3vw, 2.15rem);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
 .prose-ciads h3 {
   margin-top: 2rem;
-  color: var(--color-forest);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.15rem;
   font-weight: 700;
@@ -88,22 +319,20 @@
   margin-top: 1.75rem;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
 }
 
 .prose-ciads a {
-  color: var(--color-forest);
-  font-weight: 600;
+  color: var(--color-link);
   text-decoration: underline;
-  text-decoration-color: var(--color-gold);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 .prose-ciads a:hover {
-  color: var(--color-clay);
+  color: var(--color-ink);
 }
 
 .prose-ciads ul,
@@ -120,17 +349,16 @@
 }
 
 .prose-ciads li + li {
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
 }
 
 .prose-ciads blockquote {
-  border-left: 3px solid var(--color-gold);
+  border-left: 2px solid var(--color-clay);
   padding-left: 1.25rem;
-  color: var(--color-forest);
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-style: italic;
-  line-height: 1.65;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.4;
 }
 
 .prose-ciads strong {
@@ -140,5 +368,5 @@
 
 .prose-ciads hr {
   margin-block: 2.5rem;
-  border-color: var(--color-line);
+  border-color: var(--color-hairline);
 }

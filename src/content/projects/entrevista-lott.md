@@ -4,6 +4,12 @@ summary: "Una conversación sobre modelos climáticos, el rol de las montañas e
 category: "Cambio climático"
 type: publicacion
 status: archivo
+cover: ../../assets/projects/entrevista-lott/cover.jpg
+coverAlt: "Vista satelital de la cordillera de los Andes y sus glaciares"
+credit: "Imagen de portada: NASA Earth Observatory / ISS Expedition 24 (dominio público). Imagen de galería: Copernicus Sentinel data 2020, ESA."
+gallery:
+  - src: ../../assets/projects/entrevista-lott/altiplano-sentinel.jpg
+    alt: "Formación geográfica en el altiplano boliviano vista desde el satélite Sentinel-2"
 featured: false
 order: 6
 ---

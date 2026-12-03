@@ -36,30 +36,25 @@ const channels = [
   title="Contacto"
   description="Contacta con CIADS en Sucre, Bolivia: dirección, teléfono, correo electrónico, WhatsApp y Facebook."
 >
-  <section class="hero-texture border-b border-line/70">
-    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Hablemos</p>
-      <h1 class="mt-5 max-w-3xl font-serif text-5xl leading-[1.08] text-ink sm:text-6xl">
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+      <p class="eyebrow text-clay">Hablemos</p>
+      <h1
+        class="hero-rise mt-5 max-w-4xl font-display text-[2.9rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.5rem]"
+        style="--hero-delay: 60ms"
+      >
         ¿Cómo podemos ayudarte?
       </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/70">
+      <p class="hero-rise mt-6 max-w-2xl font-body text-lg leading-8 text-ink-soft" style="--hero-delay: 140ms">
         Si tienes una pregunta, una propuesta o necesitas información sobre nuestros proyectos, escríbenos.
         Buscaremos la mejor forma de conversar.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a
-          href={site.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep"
-        >
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="btn">
           <Icon name="message" class="h-4 w-4" />
           Escríbenos por WhatsApp
         </a>
-        <a
-          href={`mailto:${site.email}`}
-          class="inline-flex items-center gap-2 rounded-full border border-forest/25 px-6 py-3 text-sm font-semibold text-forest transition hover:bg-sage/60"
-        >
+        <a href={`mailto:${site.email}`} class="btn-outline">
           <Icon name="mail" class="h-4 w-4" />
           Enviar un correo
         </a>
@@ -67,35 +62,47 @@ const channels = [
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-    <div class="grid gap-5 sm:grid-cols-2">
+  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+    <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
       {
-        channels.map((channel) => (
-          <div class="rounded-[1.5rem] border border-line/80 bg-white/70 p-7">
-            <span class="grid h-11 w-11 place-items-center rounded-full bg-sage text-forest">
-              <Icon name={channel.icon} class="h-5 w-5" />
-            </span>
-            <p class="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-clay">{channel.label}</p>
+        channels.map((channel, index) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${index * 60}ms`}
+            class:list={[
+              'border-t-2 pt-4',
+              index % 2 === 0 ? 'border-t-clay' : 'border-t-forest',
+            ]}
+          >
+            <div class="flex items-center justify-between">
+              <p class:list={['text-[0.65rem] font-bold uppercase tracking-[0.14em]', index % 2 === 0 ? 'text-clay' : 'text-forest']}>
+                {channel.label}
+              </p>
+              <Icon
+                name={channel.icon}
+                class:list={['h-4 w-4', index % 2 === 0 ? 'text-clay' : 'text-forest']}
+              />
+            </div>
             {channel.href ? (
               <a
                 href={channel.href}
                 target={channel.href.startsWith('http') ? '_blank' : undefined}
                 rel={channel.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                class="mt-2 block break-words font-serif text-xl leading-snug text-ink transition hover:text-forest"
+                class="mt-3 block break-words font-display text-[1.4rem] leading-snug text-ink underline-offset-4 transition hover:text-link hover:underline"
               >
                 {channel.value}
               </a>
             ) : (
-              <p class="mt-2 font-serif text-xl leading-snug text-ink">{channel.value}</p>
+              <p class="mt-3 font-display text-[1.4rem] leading-snug text-ink">{channel.value}</p>
             )}
           </div>
         ))
       }
     </div>
 
-    <div class="mt-10 rounded-[1.5rem] border border-line/80 bg-cream p-7 sm:p-9">
-      <h2 class="font-serif text-2xl text-ink">Formas de sumarte</h2>
-      <p class="mt-3 max-w-2xl text-base leading-7 text-ink/70">
+    <div data-reveal class="mt-10 border-t-2 border-ochre pt-6">
+      <h2 class="font-display text-2xl text-ink sm:text-3xl">Formas de sumarte</h2>
+      <p class="mt-3 max-w-2xl font-body text-base leading-7 text-ink-soft">
         Puedes compartir nuestras publicaciones, participar en las campañas de conservación o proponer
         una alianza con tu organización. Cuéntanos qué te gustaría hacer.
       </p>
@@ -103,7 +110,7 @@ const channels = [
         href={site.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest transition hover:text-clay"
+        class="link-rule mt-5 text-ink"
       >
         Iniciar una conversación
         <Icon name="arrow-up-right" class="h-4 w-4" />

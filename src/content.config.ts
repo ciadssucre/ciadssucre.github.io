@@ -15,6 +15,7 @@ const projects = defineCollection({
       location: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
+      credit: z.string().optional(),
       gallery: z
         .array(
           z.object({

@@ -8,27 +8,21 @@ import Icon from '../components/Icon.astro';
   description="La página que buscas no existe o fue movida."
   noindex={true}
 >
-  <section class="hero-texture flex min-h-[60vh] items-center">
+  <section class="flex min-h-[60vh] items-center border-b border-hairline">
     <div class="mx-auto max-w-2xl px-5 py-20 text-center sm:px-8">
-      <p class="font-serif text-7xl text-sage">404</p>
-      <h1 class="mt-4 font-serif text-4xl text-ink sm:text-5xl">Esta página no está aquí.</h1>
-      <p class="mt-5 text-lg leading-8 text-ink/65">
+      <p class="font-display text-[6rem] leading-none tracking-[-0.04em] text-ink sm:text-[8rem]">404</p>
+      <h1 class="mt-4 font-display text-4xl leading-tight tracking-[-0.02em] text-ink sm:text-5xl">
+        Esta página no está aquí.
+      </h1>
+      <p class="mt-5 font-body text-lg leading-8 text-ink-soft">
         Es posible que el enlace haya cambiado. Puedes volver al inicio o revisar nuestros proyectos.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a
-          href="/"
-          class="inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep"
-        >
+        <a href="/" class="btn">
           Ir al inicio
           <Icon name="arrow-right" class="h-4 w-4" />
         </a>
-        <a
-          href="/proyectos/"
-          class="inline-flex items-center gap-2 rounded-full border border-forest/25 px-6 py-3 text-sm font-semibold text-forest transition hover:bg-sage/60"
-        >
-          Ver proyectos
-        </a>
+        <a href="/proyectos/" class="btn-outline">Ver proyectos</a>
       </div>
     </div>
   </section>

@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import logo from '../assets/brand/ciads-logo.png';
 import { site } from '../data/site';
 
 const pathname = Astro.url.pathname;
@@ -10,33 +12,60 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-50 border-b border-line/70 bg-cream/90 backdrop-blur-md">
-  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-    <a href="/" class="group flex items-center gap-3" aria-label="CIADS, ir al inicio">
+<div class="flex h-[3px]" aria-hidden="true">
+  <div class="w-1/3 bg-clay"></div>
+  <div class="w-1/3 bg-ochre"></div>
+  <div class="w-1/3 bg-forest"></div>
+</div>
+
+<div class="bg-ink text-canvas">
+  <div
+    class="mx-auto flex h-9 max-w-7xl items-center justify-between gap-6 px-5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] sm:px-8"
+  >
+    <p class="truncate text-canvas/70">
+      <span class="text-canvas">CIADS</span>
+      <span class="mx-2 text-canvas/30" aria-hidden="true">/</span>
+      <span class="hidden sm:inline">{site.legalName}</span>
+      <span class="sm:hidden">Sucre · Bolivia</span>
+    </p>
+    <a
+      href={`tel:${site.phoneHref}`}
+      class="hidden shrink-0 text-canvas/70 transition hover:text-canvas sm:inline"
+    >
+      {site.phone}
+    </a>
+  </div>
+</div>
+
+<header class="sticky top-0 z-50 border-b border-hairline bg-canvas">
+  <div class="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
+    <a href="/" class="flex items-center gap-3 justify-self-start" aria-label="CIADS, ir al inicio">
+      <Image
+        src={logo}
+        alt="CIADS"
+        widths={[64, 96, 128, 192]}
+        sizes="(min-width: 640px) 64px, 56px"
+        class="h-14 w-auto sm:h-16"
+        loading="eager"
+      />
       <span
-        class="grid h-10 w-10 place-items-center rounded-full bg-forest font-serif text-xl text-cream transition group-hover:bg-clay"
+        class="hidden text-[0.6rem] font-bold uppercase leading-tight tracking-[0.16em] text-body sm:block"
       >
-        C
-      </span>
-      <span class="flex flex-col leading-none">
-        <span class="font-serif text-xl tracking-tight text-ink">CIADS</span>
-        <span class="mt-1 hidden text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-moss sm:block">
-          Sucre · Bolivia
-        </span>
+        Sucre<br />Bolivia
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
       {
         site.nav.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'rounded-full px-4 py-2 text-sm font-medium transition',
+              'border-b-2 pb-1 text-[0.8rem] font-bold uppercase tracking-[0.1em] transition',
               isActive(item.href)
-                ? 'bg-sage/70 text-forest'
-                : 'text-ink/70 hover:bg-sand hover:text-ink',
+                ? 'border-clay text-ink'
+                : 'border-transparent text-ink/60 hover:border-ochre hover:text-ink',
             ]}
           >
             {item.label}
@@ -45,27 +74,20 @@ function isActive(href: string): boolean {
       }
     </nav>
 
-    <div class="flex items-center gap-3">
-      <a
-        href={site.whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-forest-deep sm:inline-flex"
-      >
+    <div class="flex items-center gap-3 justify-self-end">
+      <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" class="btn hidden sm:inline-flex">
         <Icon name="message" class="h-4 w-4" />
         Hablemos
       </a>
 
       <details class="group relative md:hidden">
         <summary
-          class="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-line text-ink transition hover:bg-sand [&::-webkit-details-marker]:hidden"
+          class="grid h-10 w-10 cursor-pointer list-none place-items-center border border-ink text-ink transition hover:bg-ink hover:text-canvas [&::-webkit-details-marker]:hidden"
           aria-label="Abrir menú"
         >
           <Icon name="menu" class="h-5 w-5" />
         </summary>
-        <div
-          class="absolute right-0 top-full mt-3 w-64 rounded-2xl border border-line bg-cream p-3 shadow-xl shadow-forest/10"
-        >
+        <div class="absolute right-0 top-full mt-2 w-[17rem] border border-hairline bg-canvas p-2">
           <nav class="flex flex-col" aria-label="Navegación móvil">
             {
               site.nav.map((item) => (
@@ -73,10 +95,8 @@ function isActive(href: string): boolean {
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   class:list={[
-                    'rounded-xl px-4 py-3 text-sm font-medium transition',
-                    isActive(item.href)
-                      ? 'bg-sage/70 text-forest'
-                      : 'text-ink/75 hover:bg-sand hover:text-ink',
+                    'border-b border-hairline px-3 py-3 text-lg transition last:border-b-0',
+                    isActive(item.href) ? 'text-ink' : 'text-ink/60 hover:text-ink',
                   ]}
                 >
                   {item.label}
@@ -87,10 +107,10 @@ function isActive(href: string): boolean {
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-2 flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-cream"
+              class="btn mt-2 w-full sm:hidden"
             >
               <Icon name="message" class="h-4 w-4" />
-              Escríbenos por WhatsApp
+              Escríbenos
             </a>
           </nav>
         </div>

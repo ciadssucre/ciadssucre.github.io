@@ -24,6 +24,7 @@ Always run `npm run check` and `npm run build` before committing.
 - `src/assets/projects/<slug>/` — local images; reference them from frontmatter with relative paths such as `../../assets/projects/agua/cover.jpg`. Astro optimizes them to WebP at build time.
 - `src/components/` — shared header, footer, cards and CTA; edit once, not per page.
 - `src/data/site.ts` — contact details, navigation and work areas. Shared data lives here.
+- `src/styles/global.css` — design tokens and editorial utilities. See `DESIGN.md` before changing typography, colors or corners.
 - `public/` — favicon, robots, OG image and legacy redirect HTML files.
 
 ## Conventions

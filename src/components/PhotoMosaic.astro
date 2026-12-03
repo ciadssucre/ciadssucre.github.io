@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+
+import SectionHeading from './SectionHeading.astro';
+
+import aguaCover from '../assets/projects/agua/img-5955.jpg';
+import centroCover from '../assets/projects/centro-piloto/cover.jpg';
+import asamblea from '../assets/projects/pueblos-indigenas/asamblea.jpg';
+import veterinaria from '../assets/projects/condor-esperanza/veterinaria-chaly.jpg';
+import dakar from '../assets/projects/dakar/salar-uyuni.jpg';
+import tipnis from '../assets/projects/tipnis/cover.jpg';
+
+/* Textos de alt ya verificados en el inventario de contenido. */
+const photos = [
+  { src: aguaCover, alt: 'Vertiente de agua entre muros de piedra en la comunidad del PIO Angola', label: 'Agua' },
+  { src: centroCover, alt: 'Paisaje de cultivos en el Centro Piloto de Sirichaca', label: 'Agroecología' },
+  { src: asamblea, alt: 'Asamblea de la Nación Indígena Yampara', label: 'Derechos' },
+  { src: veterinaria, alt: 'Cóndor Esperanza siendo atendido en la veterinaria Chaly, en Sucre', label: 'Conservación' },
+  { src: dakar, alt: 'Monumento del Dakar en el Salar de Uyuni, Bolivia', label: 'Medio ambiente' },
+  { src: tipnis, alt: 'Sendero entre árboles del Territorio Indígena y Parque Nacional Isiboro Sécure', label: 'Territorio' },
+];
+---
+
+<section class="border-y border-hairline bg-canvas-soft">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+    <div data-reveal>
+      <SectionHeading
+        eyebrow="En imágenes"
+        eyebrowClass="text-forest"
+        title="Memoria visual del territorio."
+        description="Fotografías de las comunidades, los cultivos y los ecosistemas que acompañan nuestro trabajo."
+      />
+    </div>
+
+    <div class="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        photos.map((photo, index) => (
+          <figure
+            data-reveal
+            style={`--reveal-delay: ${(index % 3) * 70}ms`}
+            class="group border-t border-hairline pt-3"
+          >
+            <div class="overflow-hidden bg-canvas">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[400, 640, 900]}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                class="img-zoom aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="mt-3 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-clay">
+              {photo.label}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

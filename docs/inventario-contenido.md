@@ -15,6 +15,7 @@ Fecha: 2026-11-29
 | `proyecto4.html` | `/proyectos/centro-piloto/` | Centro Piloto de Investigación en Páramos | Proyecto | Vigente | 4 imágenes |
 | `proyecto5.html` | `/proyectos/dakar/` | Consecuencias ambientales del Rally Dakar | Publicación | Archivo | 4 imágenes |
 | `proyecto6.html` | `/proyectos/entrevista-lott/` | Entrevista a François Lott | Publicación | Archivo | Sin imagen |
+| Blog CIADS (entrada de mayo de 2013) | `/proyectos/tipnis/` | Ni este ni otro gobierno han escatimado esfuerzos… | Publicación | Archivo | Sin imagen |
 | `reference.html` | — | Referencia del template | Descartada | — | — |
 | `proyecto6 copy.html` | — | Duplicado del template | Descartada | — | — |
 
@@ -26,6 +27,20 @@ Fecha: 2026-11-29
 - Se conserva Facebook y WhatsApp como canales oficiales.
 - Se corrigen títulos, tildes y nombres propios; no se inventan resultados, cifras ni beneficiarios.
 - Se reutilizan únicamente textos, datos e imágenes; no se reutiliza el HTML del template.
+- La entrada sobre el TIPNIS no tenía página en el sitio HTML, pero sí existía en el blog original; se incorporó al rediseño como publicación de archivo.
+- Se recuperó `img-5955.jpg` desde `i.ibb.co` y se agregó a la galería del proyecto de agua; las otras 28 imágenes externas ya estaban migradas y coinciden byte a byte.
+
+## Imágenes incorporadas en el rediseño
+
+| Uso | Archivo | Fuente | Licencia |
+| --- | --- | --- | --- |
+| Portada | `src/assets/hero-bolivia.jpg` | Diego Delso, Salar de Uyuni (Wikimedia Commons) | CC BY-SA 4.0 |
+| Portada de Entrevista a François Lott | `src/assets/projects/entrevista-lott/cover.jpg` | NASA Earth Observatory / ISS Expedition 24 | Dominio público |
+| Galería de Entrevista a François Lott | `src/assets/projects/entrevista-lott/altiplano-sentinel.jpg` | Copernicus Sentinel data 2020, ESA | Atribución |
+| Portada de TIPNIS | `src/assets/projects/tipnis/cover.jpg` | Fernando Locatelli (Wikimedia Commons) | CC BY 3.0 |
+| Galería de TIPNIS | `src/assets/projects/tipnis/rio-secure.jpg` | Fernando Locatelli (Wikimedia Commons) | CC BY 3.0 |
+
+Los créditos se muestran en la ficha de cada publicación y en la portada.
 
 ## Datos institucionales verificados en el sitio anterior
 

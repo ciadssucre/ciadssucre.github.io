@@ -13,42 +13,45 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
   title="Acerca de nosotros"
   description="Conoce a CIADS: una organización sin fines de lucro de Sucre que trabaja por el desarrollo sostenible en Chuquisaca."
 >
-  <section class="hero-texture border-b border-line/70">
-    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-clay">Nuestra historia</p>
-      <h1 class="mt-5 max-w-4xl font-serif text-5xl leading-[1.08] text-ink sm:text-6xl">
+  <section class="border-b border-hairline">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+      <p class="eyebrow text-clay">Nuestra historia</p>
+      <h1
+        class="hero-rise mt-5 max-w-4xl font-display text-[2.9rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.5rem]"
+        style="--hero-delay: 60ms"
+      >
         Personas, territorio y futuro.
       </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/70">
+      <p class="hero-rise mt-6 max-w-2xl font-body text-lg leading-8 text-ink-soft" style="--hero-delay: 140ms">
         El Centro de Iniciativas y Acción para el Desarrollo Sostenible nació de un proceso de reflexión
         sobre el contexto social, económico y cultural de Chuquisaca.
       </p>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
     <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div class="overflow-hidden rounded-[2rem] bg-sand">
+      <div class="group overflow-hidden bg-canvas-soft">
         <Image
           src={campoImage}
           alt="Cultivos en el Centro Piloto de Sirichaca"
           widths={[640, 960, 1280]}
           sizes="(min-width: 1024px) 50vw, 100vw"
-          class="aspect-[4/3] w-full object-cover"
+          class="img-zoom aspect-[4/3] w-full object-cover"
           loading="lazy"
         />
       </div>
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-clay">Quiénes somos</p>
-        <h2 class="mt-3 font-serif text-3xl leading-tight text-ink sm:text-4xl">
+      <div data-reveal>
+        <p class="eyebrow text-clay">Quiénes somos</p>
+        <h2 class="mt-4 font-display text-[2rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.6rem]">
           Una organización de personas naturales y jurídicas.
         </h2>
-        <p class="mt-5 text-base leading-8 text-ink/70">
+        <p class="mt-5 font-body text-base leading-8 text-ink-soft">
           CIADS es una organización de derecho público sin fines de lucro. Prioriza su trabajo en derechos
           humanos, medio ambiente, agroecología y género, a través de estudios, investigaciones y acciones
           para el desarrollo del área urbana y rural de Chuquisaca.
         </p>
-        <p class="mt-4 text-base leading-8 text-ink/70">
+        <p class="mt-4 font-body text-base leading-8 text-ink-soft">
           Promovemos el desarrollo económico local y departamental con criterios de conservación de los
           recursos naturales, justicia de género generacional y uso de tecnologías adecuadas.
         </p>
@@ -56,49 +59,65 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
     </div>
   </section>
 
-  <section class="border-y border-line/70 bg-white/50">
-    <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-      <SectionHeading eyebrow="Nuestro norte" title="Misión y visión" />
-      <div class="mt-10 grid gap-5 md:grid-cols-2">
-        <div class="rounded-[1.5rem] border border-line/80 bg-cream p-7 sm:p-9">
-          <span class="grid h-11 w-11 place-items-center rounded-full bg-sage text-forest">
-            <Icon name="leaf" class="h-5 w-5" />
-          </span>
-          <h3 class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-clay">Misión</h3>
-          <p class="mt-3 text-base leading-7 text-ink/70">{mission}</p>
+  <section class="border-y border-hairline bg-forest-soft">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+      <div data-reveal>
+        <SectionHeading eyebrow="Nuestro norte" eyebrowClass="text-forest" title="Misión y visión" />
+      </div>
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        <div data-reveal class="border-t-2 border-clay pt-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-clay">Misión</h3>
+            <Icon name="leaf" class="h-4 w-4 text-clay" />
+          </div>
+          <p class="mt-4 font-body text-[1.05rem] leading-7 text-ink-soft">{mission}</p>
         </div>
-        <div class="rounded-[1.5rem] border border-line/80 bg-cream p-7 sm:p-9">
-          <span class="grid h-11 w-11 place-items-center rounded-full bg-sand text-clay">
-            <Icon name="sprout" class="h-5 w-5" />
-          </span>
-          <h3 class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-clay">Visión</h3>
-          <p class="mt-3 text-base leading-7 text-ink/70">{vision}</p>
+        <div data-reveal style="--reveal-delay: 70ms" class="border-t-2 border-forest pt-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-forest">Visión</h3>
+            <Icon name="sprout" class="h-4 w-4 text-forest" />
+          </div>
+          <p class="mt-4 font-body text-[1.05rem] leading-7 text-ink-soft">{vision}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+  <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
     <SectionHeading
       eyebrow="Áreas de trabajo"
+      eyebrowClass="text-clay"
       title="Trabajamos donde hay necesidad y oportunidad."
     />
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {
-        areas.map((area) => (
-          <div class="rounded-2xl border border-line/70 bg-white/60 p-6">
-            <span class="grid h-11 w-11 place-items-center rounded-full bg-sage text-forest">
-              <Icon name={area.icon} class="h-5 w-5" />
-            </span>
-            <h3 class="mt-5 font-serif text-xl text-ink">{area.title}</h3>
-            <p class="mt-2 text-sm leading-6 text-ink/65">{area.description}</p>
+        areas.map((area, index) => (
+          <div
+            data-reveal
+            style={`--reveal-delay: ${index * 70}ms`}
+            class:list={[
+              'border-t-2 pt-4',
+              index % 2 === 0 ? 'border-t-clay' : 'border-t-forest',
+            ]}
+          >
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-xl leading-tight text-ink">{area.title}</h3>
+              <Icon
+                name={area.icon}
+                class:list={['h-5 w-5', index % 2 === 0 ? 'text-clay' : 'text-forest']}
+              />
+            </div>
+            <p class="mt-2 font-body text-sm leading-6 text-body">{area.description}</p>
           </div>
         ))
       }
     </div>
-    <p class="mt-8 max-w-2xl text-sm leading-7 text-moss">
+    <p class="mt-8 max-w-2xl font-body text-sm leading-7 text-body">
       ¿Quieres conocer a nuestro equipo o necesitas información institucional? Escríbenos a
-      <a href={`mailto:${site.email}`} class="font-semibold text-forest underline decoration-gold underline-offset-4">
+      <a
+        href={`mailto:${site.email}`}
+        class="font-bold text-link underline decoration-1 underline-offset-4 hover:text-ink"
+      >
         {site.email}
       </a>.
     </p>

@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import { contextNotes, contextSteps } from '../data/site';
+
+/* Clases literales para que Tailwind las detecte en el build. */
+const accentStyles = {
+  clay: { rule: 'border-t-clay', text: 'text-clay', soft: 'bg-clay-soft' },
+  forest: { rule: 'border-t-forest', text: 'text-forest', soft: 'bg-forest-soft' },
+  ochre: { rule: 'border-t-ochre', text: 'text-ochre', soft: 'bg-ochre-soft' },
+};
+---
+
+<section class="border-y border-hairline bg-sand">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+    <div
+      class="flex flex-col gap-4 pb-6 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <div data-reveal>
+        <SectionHeading
+          eyebrow="Contexto"
+          eyebrowClass="text-clay"
+          title="El territorio se cuida entre todos."
+          description="Una mirada general sobre el papel de las organizaciones civiles y por qué lo ambiental también es una cuestión de justicia."
+        />
+      </div>
+      <p
+        data-reveal
+        style="--reveal-delay: 80ms"
+        class="max-w-xs border-l-2 border-ochre pl-4 font-body text-sm leading-6 text-body"
+      >
+        Tres ideas explican por qué el trabajo socioambiental se hace en red.
+      </p>
+    </div>
+
+    <div data-rule class="draw-rule h-0.5 w-full bg-clay" aria-hidden="true"></div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        contextNotes.map((note, index) => {
+          const accent = accentStyles[note.accent];
+          return (
+            <article
+              data-reveal
+              style={`--reveal-delay: ${index * 70}ms`}
+              class:list={['border-t-2 bg-canvas p-6', accent.rule]}
+            >
+              <div class="flex items-start justify-between gap-4">
+                <p class:list={['text-[0.65rem] font-bold uppercase tracking-[0.14em]', accent.text]}>
+                  {note.label}
+                </p>
+                <span class:list={['grid h-9 w-9 shrink-0 place-items-center', accent.soft, accent.text]}>
+                  <Icon name={note.icon} class="h-5 w-5" />
+                </span>
+              </div>
+              <h3 class="mt-6 font-display text-[1.5rem] leading-[1.15] text-ink">
+                {note.title}
+              </h3>
+              <p class="mt-3 font-body text-sm leading-7 text-body">{note.body}</p>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-12 border-t border-hairline pt-8">
+      <p class="eyebrow text-ochre">Cómo se articula</p>
+      <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          contextSteps.map((step, index) => (
+            <li
+              data-reveal
+              style={`--reveal-delay: ${index * 60}ms`}
+              class="border-l border-hairline pl-4"
+            >
+              <span class="font-display text-[1.75rem] leading-none tabular-nums text-ochre/50">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-2 font-sans text-sm font-bold uppercase tracking-[0.08em] text-ink">
+                {step.title}
+              </h3>
+              <p class="mt-1 font-body text-sm leading-6 text-body">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
