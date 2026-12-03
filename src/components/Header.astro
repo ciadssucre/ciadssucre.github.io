@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import logo from '../assets/brand/ciads-logo.png';
 import { site } from '../data/site';
 
 const pathname = Astro.url.pathname;
@@ -35,10 +37,17 @@ function isActive(href: string): boolean {
   </div>
 </div>
 
-<header class="sticky top-0 z-50 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
+<header class="sticky top-0 z-50 border-b border-hairline bg-canvas">
   <div class="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-6 px-5 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
-    <a href="/" class="flex items-baseline gap-3 justify-self-start" aria-label="CIADS, ir al inicio">
-      <span class="font-display text-[1.85rem] leading-none tracking-[-0.03em] text-ink">CIADS</span>
+    <a href="/" class="flex items-center gap-3 justify-self-start" aria-label="CIADS, ir al inicio">
+      <Image
+        src={logo}
+        alt="CIADS"
+        widths={[64, 96, 128, 192]}
+        sizes="(min-width: 640px) 64px, 56px"
+        class="h-14 w-auto sm:h-16"
+        loading="eager"
+      />
       <span
         class="hidden text-[0.6rem] font-bold uppercase leading-tight tracking-[0.16em] text-body sm:block"
       >
