@@ -42,8 +42,9 @@ const areaAccents = [
         <p class="hidden sm:block">Investigación, conservación y derechos</p>
         <p>Desde las comunidades</p>
       </div>
+    </div>
 
-      <div class="relative overflow-hidden bg-ink">
+    <div class="relative overflow-hidden bg-ink">
         <Image
           src={heroImage}
           alt="Salar de Uyuni al amanecer, Bolivia"
@@ -55,7 +56,7 @@ const areaAccents = [
         />
         <div class="absolute inset-0 bg-ink/55" aria-hidden="true"></div>
 
-        <div class="relative grid gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
+        <div class="relative mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
           <div class="lg:col-span-8">
             <p class="eyebrow hero-rise text-clay">Organización sin fines de lucro</p>
             <h1
@@ -90,47 +91,9 @@ const areaAccents = [
           </p>
         </div>
       </div>
-    </div>
 
     <div data-rule class="draw-rule h-1 w-full bg-clay" aria-hidden="true"></div>
 
-    <figure class="hero-rise" style="--hero-delay: 300ms">
-      <div class="mx-auto max-w-[92rem] px-0 sm:px-8">
-        <div class="group relative aspect-[4/3] overflow-hidden bg-canvas-soft sm:aspect-[16/9]">
-          {
-            coverStory?.data.cover && (
-              <Image
-                src={coverStory.data.cover}
-                alt={coverStory.data.coverAlt ?? coverStory.data.title}
-                widths={[720, 1080, 1600, 2000]}
-                sizes="100vw"
-                class="img-zoom h-full w-full object-cover"
-                loading="eager"
-                fetchpriority="high"
-              />
-            )
-          }
-        </div>
-      </div>
-      {
-        coverStory && (
-          <figcaption class="mx-auto max-w-7xl px-5 sm:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-hairline py-3 text-[0.65rem] font-bold uppercase tracking-[0.12em]">
-              <p class="text-clay">
-                {projectTypeLabel(coverStory.data.type)} · {coverStory.data.category}
-              </p>
-              <p class="text-body">
-                {[coverStory.data.location, coverStory.data.year].filter(Boolean).join(' · ')}
-              </p>
-              <a href={projectHref(coverStory)} class="link-rule text-[0.7rem]">
-                Leer la historia
-                <Icon name="arrow-right" class="h-3.5 w-3.5" />
-              </a>
-            </div>
-          </figcaption>
-        )
-      }
-    </figure>
   </section>
 
   <!-- Lo que hacemos: nota principal + secundarias -->
@@ -152,6 +115,50 @@ const areaAccents = [
         <Icon name="arrow-up-right" class="h-4 w-4" />
       </a>
     </div>
+
+    {
+      coverStory && (
+        <a
+          href={projectHref(coverStory)}
+          data-reveal
+          class="group mt-8 flex flex-col gap-5 border-b border-hairline pb-8 sm:flex-row sm:items-center"
+        >
+          <div class="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-canvas-soft sm:w-2/5">
+            {coverStory.data.cover && (
+              <Image
+                src={coverStory.data.cover}
+                alt={coverStory.data.coverAlt ?? coverStory.data.title}
+                widths={[480, 720, 960]}
+                sizes="(min-width: 640px) 40vw, 100vw"
+                class="img-zoom h-full w-full object-cover"
+                loading="lazy"
+              />
+            )}
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-2 text-[0.65rem] font-bold uppercase tracking-[0.12em]">
+              <span class="text-clay">
+                {projectTypeLabel(coverStory.data.type)} · {coverStory.data.category}
+              </span>
+              <span class="text-body" aria-hidden="true">/</span>
+              <span class="text-body">
+                {[coverStory.data.location, coverStory.data.year].filter(Boolean).join(' · ')}
+              </span>
+            </div>
+            <h3 class="mt-3 font-display text-[1.75rem] leading-[1.15] text-ink group-hover:underline [text-underline-offset:4px] sm:text-[2.25rem]">
+              {coverStory.data.title}
+            </h3>
+            <p class="mt-2 max-w-2xl line-clamp-2 font-body text-base leading-7 text-body">
+              {coverStory.data.summary}
+            </p>
+            <span class="link-rule mt-4 text-ink">
+              Leer la historia
+              <Icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
+            </span>
+          </div>
+        </a>
+      )
+    }
 
     <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
       {

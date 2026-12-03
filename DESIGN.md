@@ -139,7 +139,7 @@ la elevación se resuelve con líneas, contraste de superficie y color.
 - Grilla editorial de 12 columnas en desktop: 7–8 para la nota principal, 4–5 para la columna lateral.
 - Secciones: `py-14` móvil / `py-20` desktop.
 - Reglas de 1 px entre filas y bloques; reglas de 2 px solo para abrir el bloque de sección.
-- Imágenes a sangre en la portada con `max-w-[92rem]` y márgenes laterales de 2 rem.
+- La portada va a sangre: imagen y capa de tinta de borde a borde; solo el texto interior se limita a `max-w-7xl`.
 
 ---
 
