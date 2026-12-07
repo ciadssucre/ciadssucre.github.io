@@ -19,8 +19,6 @@ gallery:
     alt: "Registro histórico de los cóndores afectados en Sirichaca"
   - src: ../../assets/projects/condor-esperanza/galeria-rescate.jpg
     alt: "Rescate del Cóndor Esperanza"
-  - src: ../../assets/projects/condor-esperanza/galeria-regreso.jpg
-    alt: "Esperanza siendo devuelta a su hábitat"
 featured: true
 order: 1
 ---
