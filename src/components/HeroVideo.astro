@@ -1,0 +1,305 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../assets/brand/ciads-logo.png';
+import { areas, site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+---
+
+<div class="hv-strip" aria-hidden="true">
+  <span></span><span></span><span></span>
+</div>
+
+<header class="hv-nav">
+  <div class="hv-nav__inner">
+    <a class="hv-brand" href="/" aria-label="CIADS, ir al inicio">
+      <span class="hv-brand__mark">
+        <Image
+          src={logo}
+          alt="CIADS"
+          width={192}
+          height={227}
+          class="hv-brand__img"
+          loading="eager"
+        />
+      </span>
+      <span class="hv-brand__type">
+        <span class="hv-brand__name">CIADS</span>
+        <span class="hv-brand__place">Sucre · Bolivia</span>
+      </span>
+    </a>
+
+    <nav class="hv-nav__links" aria-label="Navegación principal">
+      {
+        site.nav.map((item) => (
+          <a
+            class="hv-nav__link"
+            href={item.href}
+            aria-current={pathname === item.href ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hv-nav__end">
+      <a class="hv-nav__phone" href={`tel:${site.phoneHref}`}>{site.phone}</a>
+      <a
+        class="hv-nav__cta"
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Hablemos
+        <Icon name="arrow-right" class="hv-nav__cta-icon" />
+      </a>
+
+      <details class="hv-menu">
+        <summary class="hv-menu__summary" aria-label="Abrir menú">
+          <Icon name="menu" class="hv-menu__icon" />
+        </summary>
+        <div class="hv-menu__panel">
+          <nav class="hv-menu__nav" aria-label="Navegación móvil">
+            {
+              site.nav.map((item) => (
+                <a
+                  class="hv-menu__link"
+                  href={item.href}
+                  aria-current={pathname === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+            <a
+              class="hv-menu__cta"
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="message" class="hv-menu__cta-icon" />
+              Escríbenos
+            </a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<section class="hv-hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hv-media">
+    <video
+      class="hv-video"
+      src="/hero/hero.mp4"
+      poster="/hero/hero-poster.jpg"
+      muted
+      loop
+      playsinline
+      autoplay
+      preload="auto"
+      aria-hidden="true"
+      tabindex="-1"
+    ></video>
+  </div>
+
+  <div class="hv-veil hv-veil--tone" aria-hidden="true"></div>
+  <div class="hv-veil hv-veil--left" aria-hidden="true"></div>
+  <div class="hv-veil hv-veil--aside" aria-hidden="true"></div>
+  <div class="hv-veil hv-veil--vignette" aria-hidden="true"></div>
+  <div class="hv-grain" aria-hidden="true"></div>
+
+  <div class="hv-inner">
+    <div class="hv-main">
+      <div class="hv-copy">
+        <p class="hv-eyebrow hv-reveal" style="--d: .15s">Organización sin fines de lucro</p>
+        <h1 id="hero-title" class="hv-title">
+          <span class="hv-line" style="--d: .24s">Desarrollo</span>
+          <span class="hv-line" style="--d: .32s">sostenible con</span>
+          <span class="hv-line" style="--d: .4s"><em>raíces</em> en</span>
+          <span class="hv-line" style="--d: .48s">Chuquisaca.</span>
+        </h1>
+        <p class="hv-mini">
+          Trabajamos junto a comunidades, jóvenes y mujeres para cuidar el territorio y defender sus derechos.
+        </p>
+      </div>
+
+      <div class="hv-aside hv-reveal" style="--d: .56s">
+        <p class="hv-lede">
+          Somos CIADS: una organización que trabaja junto a comunidades, jóvenes y mujeres para cuidar
+          los recursos naturales, defender los derechos y construir oportunidades.
+        </p>
+        <div class="hv-actions">
+          <a class="hv-btn hv-btn--solid" href="/proyectos/">
+            Conoce nuestros proyectos
+            <Icon name="arrow-right" class="hv-btn__icon" />
+          </a>
+          <a class="hv-btn hv-btn--ghost" href="/acerca-de/">Quiénes somos</a>
+        </div>
+        <p class="hv-note">Acción socioambiental<br />en el área urbana y rural de Chuquisaca</p>
+      </div>
+    </div>
+
+    <div class="hv-band hv-reveal" style="--d: .68s">
+      <div class="hv-band__cell">
+        <span class="hv-band__k">Sucre · Chuquisaca · Bolivia</span>
+        <span class="hv-band__v">Desde las comunidades</span>
+      </div>
+      <div class="hv-band__cell hv-band__cell--areas">
+        <div class="hv-areas">
+          {areas.map((area) => <span>{area.title}</span>)}
+        </div>
+      </div>
+      <div class="hv-band__cell hv-band__end">
+        <span class="hv-band__v">Investigación · Conservación · Derechos</span>
+        <button class="hv-pause" id="hv-pause" type="button" data-state="paused">
+          <svg class="hv-pause__icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg class="hv-pause__icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 4.5v15l13-7.5Z"></path>
+          </svg>
+          <span id="hv-pause-label">Pausar video</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="hv-credit">Paisaje de referencia · video</p>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const heroEl = document.querySelector<HTMLElement>('.hv-hero');
+    const videoEl = document.querySelector<HTMLVideoElement>('.hv-video');
+    const pauseBtnEl = document.getElementById('hv-pause');
+    const pauseLabelEl = document.getElementById('hv-pause-label');
+    if (!heroEl || !videoEl || !pauseBtnEl || !pauseLabelEl) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = window.matchMedia('(pointer: fine)');
+    let userPaused = false;
+    let inView = true;
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.body.classList.add('hv-ready');
+      });
+    });
+
+    function syncPlayback() {
+      const shouldPlay = !userPaused && !document.hidden && inView;
+      if (shouldPlay && videoEl!.paused) {
+        void videoEl!.play().catch(function () {});
+      } else if (!shouldPlay && !videoEl!.paused) {
+        videoEl!.pause();
+      }
+    }
+
+    function paintPauseState() {
+      const playing = !videoEl!.paused;
+      pauseBtnEl!.dataset.state = playing ? 'playing' : 'paused';
+      pauseLabelEl!.textContent = playing ? 'Pausar video' : 'Reproducir video';
+    }
+
+    videoEl!.addEventListener('error', function () {
+      heroEl!.classList.add('hv-no-video');
+      pauseBtnEl!.hidden = true;
+    });
+    videoEl!.addEventListener('play', paintPauseState);
+    videoEl!.addEventListener('pause', paintPauseState);
+
+    if (reduce.matches) {
+      userPaused = true;
+      videoEl!.pause();
+      paintPauseState();
+    } else {
+      syncPlayback();
+      paintPauseState();
+    }
+
+    pauseBtnEl!.addEventListener('click', function () {
+      if (videoEl!.paused) {
+        userPaused = false;
+        syncPlayback();
+      } else {
+        userPaused = true;
+        videoEl!.pause();
+      }
+      paintPauseState();
+    });
+
+    document.addEventListener('visibilitychange', syncPlayback);
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        function (entries) {
+          inView = entries[0].isIntersecting;
+          syncPlayback();
+        },
+        { threshold: 0.05 },
+      ).observe(heroEl!);
+    }
+
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let ticking = false;
+
+    function frame() {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      heroEl!.style.setProperty('--px', curX.toFixed(4));
+      heroEl!.style.setProperty('--py', curY.toFixed(4));
+      if (Math.abs(targetX - curX) > 0.0002 || Math.abs(targetY - curY) > 0.0002) {
+        requestAnimationFrame(frame);
+      } else {
+        ticking = false;
+      }
+    }
+
+    function requestFrame() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(frame);
+      }
+    }
+
+    if (fine.matches && !reduce.matches) {
+      window.addEventListener(
+        'pointermove',
+        function (event) {
+          targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+          targetY = (event.clientY / window.innerHeight - 0.5) * 2;
+          requestFrame();
+        },
+        { passive: true },
+      );
+    }
+
+    let scrollTick = false;
+    function updateScroll() {
+      const progress = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
+      heroEl!.style.setProperty('--sy', progress.toFixed(4));
+      scrollTick = false;
+    }
+
+    if (!reduce.matches) {
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!scrollTick) {
+            scrollTick = true;
+            requestAnimationFrame(updateScroll);
+          }
+        },
+        { passive: true },
+      );
+      updateScroll();
+    }
+  })();
+</script>
