@@ -390,8 +390,8 @@
 
 /* ==========================================================================
    Hero con video (solo portada).
-   Excepción aprobada a DESIGN.md §2 y §6: reproduce el experimento
-   video-hero/ con veladuras degradadas, grano y parallax de puntero.
+   Excepción aprobada a DESIGN.md §2 y §6: usa veladuras degradadas,
+   grano y parallax de puntero.
    Los valores viven aquí; los componentes solo usan clases .hv-*.
    ========================================================================== */
 :root {
