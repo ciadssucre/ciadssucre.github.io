@@ -25,7 +25,7 @@ const publications = projects.filter((project) => project.data.type === 'publica
         class="hero-rise mt-5 max-w-4xl font-display text-[2.9rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.5rem]"
         style="--hero-delay: 60ms"
       >
-        Proyectos y publicaciones.
+        Proyectos y <span class="hl">publicaciones</span>.
       </h1>
       <p class="hero-rise mt-6 max-w-2xl font-body text-lg leading-8 text-ink-soft" style="--hero-delay: 140ms">
         Cada iniciativa nace de una necesidad concreta de las comunidades. Aquí reunimos el trabajo en
@@ -48,7 +48,7 @@ const publications = projects.filter((project) => project.data.type === 'publica
 
   {
     publications.length > 0 && (
-      <section class="border-y border-hairline bg-forest-soft">
+      <section class="border-t border-hairline">
         <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
           <SectionHeading
             eyebrow="Análisis y difusión"
