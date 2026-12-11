@@ -2,9 +2,9 @@
 
 /* ==========================================================================
    CIADS — sistema editorial inspirado en WIRED (awesome-design-md)
-   Adaptación andina: lienzo blanco/crema, tinta negra, serif de revista,
+   Adaptación andina: lienzo de papel crema, tinta negra, serif de revista,
    reglas de 1 px y acentos tierra (terracota, queñua, ocre).
-   Sin degradados, sin sombras, sin radios.
+   Sin degradados ni sombras; imágenes con esquinas de 12 px.
    ========================================================================== */
 
 @theme {
@@ -13,27 +13,31 @@
   --font-body: "Lora Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* Neutrales */
+  /* Neutrales: papel crema, no blanco puro */
   --color-ink: #000000;
   --color-ink-soft: #1a1a1a;
-  --color-body: #6f6f6f;
-  --color-hairline: #e0e0e0;
-  --color-canvas: #ffffff;
-  --color-canvas-soft: #f5f5f5;
-  --color-link: #057dbc;
+  --color-body: #6a6257;
+  --color-hairline: #ddd3c2;
+  --color-canvas: #f7f2e9;
+  --color-canvas-soft: #efe8da;
+  --color-card: #fdfaf3;
+  --color-link: #2f5d50;
 
   /* Acentos tierra */
-  --color-clay: #b4552f;
-  --color-clay-soft: #f6e9e1;
-  --color-forest: #2f5d50;
-  --color-forest-soft: #e8efea;
-  --color-ochre: #96671e;
+  --color-clay: #a04720;
+  --color-clay-soft: #f9efe8;
+  --color-forest: #17795e;
+  --color-forest-soft: #d9ebe2;
+  --color-ochre: #7f5616;
   --color-ochre-soft: #f7efdf;
-  --color-sand: #f5f0e8;
+  --color-sand: #ece3d2;
 
   /* Curvas de movimiento (ver DESIGN.md §6) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Imágenes (ver DESIGN.md §4) */
+  --radius-img: 12px;
 }
 
 @layer base {
@@ -61,7 +65,7 @@
   }
 
   ::selection {
-    background-color: var(--color-clay);
+    background-color: var(--color-forest);
     color: var(--color-canvas);
   }
 
@@ -90,6 +94,19 @@
     width: 1.75rem;
     height: 1px;
     background-color: currentColor;
+  }
+
+  /* Palabra clave de titular: verde queñua, cursiva de revista */
+  .hl {
+    color: var(--color-forest);
+    font-style: italic;
+    font-weight: inherit;
+  }
+
+  /* Marco de imagen con esquinas contenidas */
+  .img-frame {
+    border-radius: var(--radius-img);
+    overflow: hidden;
   }
 
   /* Botones rectangulares, sin radios: firma del sistema */
@@ -174,7 +191,7 @@
     font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    border-bottom: 1px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-forest);
     padding-bottom: 0.15rem;
     transition:
       color 150ms var(--ease-out),
@@ -182,8 +199,8 @@
   }
 
   .link-rule:hover {
-    color: var(--color-body);
-    border-color: var(--color-body);
+    color: var(--color-forest);
+    border-color: var(--color-forest);
   }
 
   /* Zoom de imagen: solo con puntero fino, nunca en táctil */
@@ -284,7 +301,7 @@
 
 /* Cuerpo editorial de artículos y publicaciones */
 .prose-ciads {
-  color: #1a1a1a;
+  color: var(--color-ink-soft);
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.75;
@@ -353,7 +370,7 @@
 }
 
 .prose-ciads blockquote {
-  border-left: 2px solid var(--color-clay);
+  border-left: 2px solid var(--color-forest);
   padding-left: 1.25rem;
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -362,7 +379,7 @@
 }
 
 .prose-ciads strong {
-  color: var(--color-ink);
+  color: var(--color-forest);
   font-weight: 700;
 }
 
@@ -839,38 +856,17 @@
 .hv-band {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
+  justify-content: center;
   border-top: 1px solid var(--hv-line);
   padding-top: clamp(14px, 2.2vh, 20px);
-}
-.hv-band__cell {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-.hv-band__k {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--hv-sand);
-}
-.hv-band__v {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--hv-sand-62);
 }
 .hv-areas {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px 18px;
+  text-align: center;
 }
 .hv-areas span {
   display: inline-flex;
@@ -890,48 +886,6 @@
   border-radius: 50%;
   background: var(--hv-clay-light);
   flex: none;
-}
-.hv-band__end {
-  align-items: flex-end;
-  text-align: right;
-}
-.hv-pause {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--hv-line);
-  border-radius: 999px;
-  padding: 8px 13px 8px 11px;
-  background: rgb(6 18 13 / 0.22);
-  font-family: var(--font-sans);
-  font-size: 9.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--hv-sand-80);
-  transition:
-    border-color 200ms var(--hv-ease),
-    color 200ms var(--hv-ease),
-    background-color 200ms var(--hv-ease);
-}
-.hv-pause:hover {
-  border-color: var(--hv-sand-40);
-  color: var(--hv-sand);
-  background: rgb(6 18 13 / 0.45);
-}
-.hv-pause__icon-pause,
-.hv-pause__icon-play {
-  width: 11px;
-  height: 11px;
-}
-.hv-pause__icon-play {
-  display: none;
-}
-.hv-pause[data-state="paused"] .hv-pause__icon-pause {
-  display: none;
-}
-.hv-pause[data-state="paused"] .hv-pause__icon-play {
-  display: block;
 }
 
 /* entrada escalonada */
@@ -963,11 +917,6 @@ html.js .hv-ready .hv-line {
 }
 
 /* responsive */
-@media (max-width: 1180px) {
-  .hv-band__cell--areas {
-    display: none;
-  }
-}
 @media (max-width: 1080px) {
   .hv-main {
     grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
@@ -1007,16 +956,6 @@ html.js .hv-ready .hv-line {
     margin-top: 18px;
     text-shadow: 0 1px 18px rgb(0 0 0 / 0.5);
   }
-  .hv-band {
-    flex-wrap: nowrap;
-  }
-  .hv-band__end {
-    flex-direction: row;
-    align-items: center;
-  }
-  .hv-band__end .hv-band__v {
-    display: none;
-  }
 }
 @media (max-width: 640px) {
   .hv-brand__mark {
@@ -1044,19 +983,6 @@ html.js .hv-ready .hv-line {
     font-size: 14px;
     max-width: 31ch;
     margin-top: 14px;
-  }
-  .hv-band {
-    gap: 10px 14px;
-  }
-  .hv-band__k {
-    font-size: 9px;
-    letter-spacing: 0.14em;
-  }
-  .hv-band__v {
-    font-size: 9px;
-  }
-  .hv-pause {
-    padding: 7px 11px 7px 9px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

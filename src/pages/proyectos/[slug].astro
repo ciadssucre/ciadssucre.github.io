@@ -41,7 +41,7 @@ const href = projectHref(project);
           <span class="bg-ink px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-canvas">
             {projectTypeLabel(project.data.type)}
           </span>
-          <span class="border border-hairline px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-body">
+          <span class="border border-forest/35 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.12em] text-forest">
             {project.data.category}
           </span>
           <span
@@ -78,7 +78,7 @@ const href = projectHref(project);
       {
         project.data.cover && (
           <>
-            <div class="mt-10 overflow-hidden bg-canvas-soft">
+            <div class="img-frame mt-10 overflow-hidden bg-canvas-soft">
               <Image
                 src={project.data.cover}
                 alt={project.data.coverAlt ?? project.data.title}
@@ -164,7 +164,7 @@ const href = projectHref(project);
             <h2 class="font-display text-3xl text-ink">Galería</h2>
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {project.data.gallery.map((item) => (
-                <div class="group overflow-hidden bg-canvas-soft">
+                <div class="img-frame group overflow-hidden bg-canvas-soft">
                   <Image
                     src={item.src}
                     alt={item.alt}

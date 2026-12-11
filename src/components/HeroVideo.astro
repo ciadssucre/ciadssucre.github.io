@@ -142,21 +142,8 @@ const pathname = Astro.url.pathname;
     </div>
 
     <div class="hv-band hv-reveal" style="--d: .68s">
-      <div class="hv-band__cell hv-band__cell--areas">
-        <div class="hv-areas">
-          {areas.map((area) => <span>{area.title}</span>)}
-        </div>
-      </div>
-      <div class="hv-band__cell hv-band__end">
-        <button class="hv-pause" id="hv-pause" type="button" data-state="paused" aria-label="Pausar video">
-          <svg class="hv-pause__icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-          </svg>
-          <svg class="hv-pause__icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7 4.5v15l13-7.5Z"></path>
-          </svg>
-        </button>
+      <div class="hv-areas">
+        {areas.map((area) => <span>{area.title}</span>)}
       </div>
     </div>
   </div>
@@ -170,8 +157,6 @@ const pathname = Astro.url.pathname;
 
     // Elementos opcionales: el hero funciona aunque se quiten del marcado.
     const stripEl = document.querySelector<HTMLElement>('.hv-strip');
-    const pauseBtnEl = document.getElementById('hv-pause');
-    const pauseLabelEl = document.getElementById('hv-pause-label');
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fine = window.matchMedia('(pointer: fine)');
@@ -193,43 +178,15 @@ const pathname = Astro.url.pathname;
       }
     }
 
-    function paintPauseState() {
-      const playing = !videoEl!.paused;
-      const label = playing ? 'Pausar video' : 'Reproducir video';
-      if (pauseBtnEl) {
-        pauseBtnEl.dataset.state = playing ? 'playing' : 'paused';
-        pauseBtnEl.setAttribute('aria-label', label);
-      }
-      if (pauseLabelEl) pauseLabelEl.textContent = label;
-    }
-
     videoEl!.addEventListener('error', function () {
       heroEl!.classList.add('hv-no-video');
-      if (pauseBtnEl) pauseBtnEl.hidden = true;
     });
-    videoEl!.addEventListener('play', paintPauseState);
-    videoEl!.addEventListener('pause', paintPauseState);
 
     if (reduce.matches) {
       userPaused = true;
       videoEl!.pause();
-      paintPauseState();
     } else {
       syncPlayback();
-      paintPauseState();
-    }
-
-    if (pauseBtnEl) {
-      pauseBtnEl.addEventListener('click', function () {
-        if (videoEl!.paused) {
-          userPaused = false;
-          syncPlayback();
-        } else {
-          userPaused = true;
-          videoEl!.pause();
-        }
-        paintPauseState();
-      });
     }
 
     document.addEventListener('visibilitychange', syncPlayback);

@@ -20,7 +20,7 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
         class="hero-rise mt-5 max-w-4xl font-display text-[2.9rem] leading-[0.98] tracking-[-0.03em] text-ink sm:text-[4.5rem]"
         style="--hero-delay: 60ms"
       >
-        Personas, territorio y futuro.
+        Personas, territorio y <span class="hl">futuro</span>.
       </h1>
       <p class="hero-rise mt-6 max-w-2xl font-body text-lg leading-8 text-ink-soft" style="--hero-delay: 140ms">
         El Centro de Iniciativas y Acción para el Desarrollo Sostenible nació de un proceso de reflexión
@@ -31,7 +31,7 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
 
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
     <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
-      <div class="group overflow-hidden bg-canvas-soft">
+      <div class="img-frame group overflow-hidden bg-canvas-soft">
         <Image
           src={campoImage}
           alt="Cultivos en el Centro Piloto de Sirichaca"
@@ -44,7 +44,7 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
       <div data-reveal>
         <p class="eyebrow text-clay">Quiénes somos</p>
         <h2 class="mt-4 font-display text-[2rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.6rem]">
-          Una organización de personas naturales y jurídicas.
+          Una organización de <span class="hl">personas</span> naturales y jurídicas.
         </h2>
         <p class="mt-5 font-body text-base leading-8 text-ink-soft">
           CIADS es una organización de derecho público sin fines de lucro. Prioriza su trabajo en derechos
@@ -59,10 +59,15 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
     </div>
   </section>
 
-  <section class="border-y border-hairline bg-forest-soft">
+  <section class="border-t border-hairline">
     <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
       <div data-reveal>
-        <SectionHeading eyebrow="Nuestro norte" eyebrowClass="text-forest" title="Misión y visión" />
+        <SectionHeading
+          eyebrow="Nuestro norte"
+          eyebrowClass="text-forest"
+          title="Misión y visión"
+          highlight="visión"
+        />
       </div>
       <div class="mt-10 grid gap-8 md:grid-cols-2">
         <div data-reveal class="border-t-2 border-clay pt-5">
@@ -86,8 +91,9 @@ import campoImage from '../assets/projects/centro-piloto/cover.jpg';
   <section class="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
     <SectionHeading
       eyebrow="Áreas de trabajo"
-      eyebrowClass="text-clay"
+      eyebrowClass="text-forest"
       title="Trabajamos donde hay necesidad y oportunidad."
+      highlight="oportunidad"
     />
     <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {

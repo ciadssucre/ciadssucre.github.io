@@ -6,7 +6,7 @@ Sistema visual editorial para el sitio de CIADS. Adaptación del DESIGN.md de
 un sitio que se lee como una revista impresa llevada a la web, no como una landing de SaaS.
 
 Es una **adaptación**, no una copia: conserva la estructura de revista (serif,
-reglas finas, esquinas rectas, densidad editorial) pero incorpora una paleta
+reglas finas, esquinas rectas en botones, imágenes con 12 px, densidad editorial) pero incorpora una paleta
 tierra ampliada y movimiento contenido. El resultado debe sentirse como una
 revista andina impresa en papel crema, no como un panel de control.
 
@@ -17,7 +17,7 @@ Los tokens viven en `src/styles/global.css`; no se hardcodean colores en los com
 
 ## 1. Tema y atmósfera
 
-- Lienzo blanco y crema, tinta negra, sin degradados ni sombras difusas.
+- Lienzo crema y papel cálido, tinta negra, sin degradados ni sombras difusas.
 - Densidad de revista: titulares grandes en serif, cuerpo de lectura en serif humanista,
   metadatos y botones en sans.
 - La jerarquía la sostienen el contraste de superficie, las líneas de 1 px (`hairline`)
@@ -40,28 +40,29 @@ Neutrales:
 | --- | --- | --- |
 | `ink` | `#000000` | Titulares, texto principal, botones, banda del pie |
 | `ink-soft` | `#1a1a1a` | Cuerpo de lectura sobre lienzo |
-| `body` | `#6f6f6f` | Metadatos, bajadas, texto secundario |
-| `hairline` | `#e0e0e0` | Reglas de 1 px, separadores, bordes de tarjetas |
-| `canvas` | `#ffffff` | Fondo por defecto |
-| `canvas-soft` | `#f5f5f5` | Bandas alternas neutras, fichas laterales |
+| `body` | `#6a6257` | Metadatos, bajadas, texto secundario |
+| `hairline` | `#ddd3c2` | Reglas de 1 px, separadores, bordes de tarjetas |
+| `canvas` | `#f7f2e9` | Fondo por defecto, papel crema |
+| `canvas-soft` | `#efe8da` | Bandas alternas neutras, fichas laterales |
+| `card` | `#fdfaf3` | Superficie de tarjeta sobre el lienzo crema |
 
 Acentos tierra:
 
 | Token | Hex | Rol |
 | --- | --- | --- |
-| `clay` | `#b4552f` | Terracota. Etiquetas, reglas superiores, primer acento |
-| `clay-soft` | `#f6e9e1` | Fondo cálido para fichas de medio ambiente |
-| `forest` | `#2f5d50` | Verde queñua. Banda CTA, acentos de agua y bosque |
-| `forest-soft` | `#e8efea` | Fondo verde claro para bandas alternas |
-| `ochre` | `#96671e` | Ocre. Cifras de sección, agroecología, tercer acento |
+| `clay` | `#a04720` | Terracota profunda. Reglas superiores, etiquetas de sección |
+| `clay-soft` | `#f9efe8` | Fondo cálido para fichas de medio ambiente |
+| `forest` | `#17795e` | Verde queñua intenso. Etiquetas, categorías, enlaces y banda CTA |
+| `forest-soft` | `#d9ebe2` | Fondo verde claro para fichas e iconos |
+| `ochre` | `#7f5616` | Ocre profundo. Cifras de sección y tercer acento |
 | `ochre-soft` | `#f7efdf` | Fondo ocre claro |
-| `sand` | `#f5f0e8` | Lienzo cálido para la banda de contexto |
-| `link` | `#057dbc` | Enlaces dentro de artículos |
+| `sand` | `#ece3d2` | Lienzo cálido más profundo para la banda de contexto |
+| `link` | `#2f5d50` | Enlaces dentro de artículos (verde queñua) |
 
 Reglas:
 
-- Negro para el logotipo, todos los CTA principales y el pie. El azul sigue
-  reservado solo para enlaces de cuerpo de texto.
+- Negro para el logotipo, los CTA principales y el pie. El verde queñua conduce
+  categorías, enlaces de cuerpo, resaltados y la banda CTA; el azul deja de usarse.
 - Los acentos tierra se usan en **etiquetas, reglas, fondos de banda e iconos**,
   no como color de cuerpo de lectura.
 - Máximo dos acentos por sección. Si una sección usa terracota y ocre, el verde
@@ -104,8 +105,8 @@ Principios:
 
 ## 4. Componentes
 
-- **Botón primario** (`.btn`): rectángulo negro, texto blanco, 0 px de radio.
-- **Botón secundario** (`.btn-outline`): borde negro de 1 px, fondo blanco; se invierte al hover.
+- **Botón primario** (`.btn`): rectángulo negro, texto crema, 0 px de radio.
+- **Botón secundario** (`.btn-outline`): borde negro de 1 px, fondo crema; se invierte al hover.
 - **Sobre fondo negro/verde** (`.btn-inverse`, `.btn-inverse-outline`).
 - **Enlace con regla** (`.link-rule`): sans bold con subrayado de 1 px.
 - **Etiqueta de sección** (`.eyebrow`): versalitas con una regla corta de 1 px a la izquierda;
@@ -128,8 +129,9 @@ Principios:
 - **Reveal**: bloques con `data-reveal` entran con opacidad y 16 px de elevación;
   los grupos usan `--reveal-delay` de 60–80 ms entre elementos.
 
-Nada de `border-radius` salvo iconos circulares puntuales. Sin `box-shadow`:
-la elevación se resuelve con líneas, contraste de superficie y color.
+Nada de `border-radius` salvo iconos circulares puntuales y las imágenes, que
+usan `--radius-img` (12 px). Sin `box-shadow`: la elevación se resuelve con
+líneas, contraste de superficie y color.
 
 ---
 
@@ -195,7 +197,7 @@ Objetivos táctiles: mínimo 40×40 px en iconos y 44 px de alto en botones.
 - Usar negro puro para logotipo, CTA principal y pie; verde queñua para la banda CTA.
 - Titulares en Playfair 400; cuerpo de lectura en Lora; interfaz en Inter.
 - Cerrar filas y bloques con `border-hairline` de 1 px; abrir secciones con regla de 2 px.
-- Mantener las esquinas rectas en botones, tarjetas, inputs e imágenes.
+- Mantener las esquinas rectas en botones, tarjetas e inputs; las imágenes usan 12 px.
 - Escribir etiquetas en mayúsculas con tracking amplio.
 - Usar acentos tierra en etiquetas, reglas y fondos de banda, con moderación.
 - Escalonar entradas de grupo con `--reveal-delay` de 60–80 ms.
@@ -203,7 +205,7 @@ Objetivos táctiles: mínimo 40×40 px en iconos y 44 px de alto en botones.
 **No hacer**
 
 - No introducir degradados, sombras suaves ni acentos fuera de la paleta documentada.
-- No redondear botones ni tarjetas.
+- No redondear botones ni tarjetas; solo las imágenes llevan `--radius-img`.
 - No poner titulares en sans ni cuerpo de artículo en Inter.
 - No animar propiedades de layout ni usar `transition: all` o `ease-in`.
 - No animar acciones de teclado ni elementos que se usan decenas de veces al día.
