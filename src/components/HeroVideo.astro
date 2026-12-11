@@ -8,7 +8,7 @@ const pathname = Astro.url.pathname;
 ---
 
 <div class="hv-strip" aria-hidden="true">
-  <span></span><span></span><span></span>
+  <div class="hv-strip__fill"></div>
 </div>
 
 <header class="hv-nav">
@@ -45,7 +45,6 @@ const pathname = Astro.url.pathname;
     </nav>
 
     <div class="hv-nav__end">
-      <a class="hv-nav__phone" href={`tel:${site.phoneHref}`}>{site.phone}</a>
       <a
         class="hv-nav__cta"
         href={site.whatsapp}
@@ -166,8 +165,6 @@ const pathname = Astro.url.pathname;
         </button>
       </div>
     </div>
-
-    <p class="hv-credit">Paisaje de referencia · video</p>
   </div>
 </section>
 
@@ -175,9 +172,10 @@ const pathname = Astro.url.pathname;
   (function () {
     const heroEl = document.querySelector<HTMLElement>('.hv-hero');
     const videoEl = document.querySelector<HTMLVideoElement>('.hv-video');
+    const stripEl = document.querySelector<HTMLElement>('.hv-strip');
     const pauseBtnEl = document.getElementById('hv-pause');
     const pauseLabelEl = document.getElementById('hv-pause-label');
-    if (!heroEl || !videoEl || !pauseBtnEl || !pauseLabelEl) return;
+    if (!heroEl || !videoEl || !stripEl || !pauseBtnEl || !pauseLabelEl) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fine = window.matchMedia('(pointer: fine)');
@@ -280,6 +278,27 @@ const pathname = Astro.url.pathname;
         { passive: true },
       );
     }
+
+    let progressTick = false;
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      stripEl!.style.setProperty('--p', p.toFixed(4));
+      progressTick = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!progressTick) {
+          progressTick = true;
+          requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
 
     let scrollTick = false;
     function updateScroll() {
