@@ -30,4 +30,4 @@ npm run preview  # vista previa del sitio compilado
 
 El workflow `.github/workflows/deploy.yml` compila y publica el sitio cuando se hace push a `main`. En GitHub, la fuente de Pages debe estar configurada como **GitHub Actions**.
 
-La rama `legacy` y el tag `pre-redesign` conservan el sitio original basado en HTML5 UP.
+El tag `pre-redesign` conserva el sitio original basado en HTML5 UP.

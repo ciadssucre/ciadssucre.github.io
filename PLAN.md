@@ -4,7 +4,7 @@
 **Objetivo:** reemplazar la landing basada en HTML5 UP por un sitio multipágina moderno, mantenible y accesible, reutilizando el contenido existente.
 **Stack:** Astro + Tailwind CSS + contenido en Markdown.
 **Hosting:** GitHub Pages (sitio estático).
-**Estado:** implementado en la rama `redesign`; pendiente de revisión con la ONG y fusión a `main`.
+**Estado:** completado y fusionado a `main` el 2026-12-11; las ramas de trabajo ya no existen.
 
 ## Progreso
 
@@ -19,8 +19,8 @@
 | 6. Imágenes y medios | ✅ |
 | 7. SEO, accesibilidad y compatibilidad | ✅ |
 | 8. QA | ✅ |
-| 9. Deploy | ✅ (workflow listo; falta activar Pages en GitHub) |
-| 10. Corte y documentación | ✅ (falta aprobación y merge a `main`) |
+| 9. Deploy | ✅ |
+| 10. Corte y documentación | ✅ (fusionado a `main` el 2026-12-11) |
 
 ---
 
@@ -28,13 +28,13 @@
 
 Al cerrar cada etapa o cambio lógico, el agente debe **commitear y pushear sin pedir confirmación**, con estos límites:
 
-1. Trabajar siempre en la rama `redesign`; **nunca** hacer push directo a `main`.
+1. Trabajar sobre `main`; **nunca** usar `git push --force`.
 2. Antes de commitear: revisar `git status`, ejecutar el build o check disponible y confirmar que no haya secretos ni archivos generados.
 3. Si el build falla o hay dudas sobre archivos incluidos, **detener** y reportar; no commitear ni pushear.
 4. Hacer **un commit por etapa o cambio coherente**, no uno por cada archivo guardado.
 5. Usar mensajes Conventional Commits: `feat:`, `fix:`, `content:`, `style:`, `chore:`, `docs:`.
 6. Incluir en el commit la actualización de este plan (checkboxes y bitácora).
-7. Primer push de la rama: `git push -u origin redesign`. Después: `git push`.
+7. Push: `git push origin main`.
 8. Nunca usar `git push --force` ni reescribir historia sin autorización.
 9. No commitear `node_modules/`, `dist/`, `.env`, respaldos de imágenes ni archivos temporales.
 10. Al terminar una etapa, dejar el árbol limpio (`git status` sin cambios pendientes).
@@ -192,3 +192,5 @@ npm run check
 | 2026-11-29 | Migración de 6 proyectos y 29 imágenes al repo. |
 | 2026-11-29 | Páginas, SEO, 404, redirecciones y workflow de deploy. |
 | 2026-11-29 | `npm run check` y `npm run build` correctos; sin enlaces rotos internos ni `alt=""`. |
+| 2026-12-11 | Favicon nuevo (C con hoja sobre verde queñua) y fusión a `main`. |
+| 2026-12-11 | Limpieza: ramas `redesign`, `legacy` y `devPablo` eliminadas; stubs e imágenes sin uso retirados. |

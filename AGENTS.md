@@ -38,5 +38,5 @@ Always run `npm run check` and `npm run build` before committing.
 ## Deploy and git
 
 - `.github/workflows/deploy.yml` builds and deploys on push to `main`; GitHub Pages source must be **GitHub Actions**.
-- Work happens on the `redesign` branch. Commit and push after each logical change; never push directly to `main`; never force-push.
-- The original template site is preserved in the `legacy` branch and the `pre-redesign` tag.
+- `main` is the working branch: commit and push after each logical change; never force-push.
+- The original template site is preserved in the `pre-redesign` tag.

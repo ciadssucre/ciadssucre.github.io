@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { z } from 'astro:schema';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const projects = defineCollection({
@@ -26,7 +26,7 @@ const projects = defineCollection({
         .default([]),
       featured: z.boolean().default(false),
       order: z.number().default(0),
-      externalUrl: z.string().url().optional(),
+      externalUrl: z.url().optional(),
       externalLabel: z.string().optional(),
     }),
 });

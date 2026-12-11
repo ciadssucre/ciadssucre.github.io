@@ -34,7 +34,6 @@ Fecha: 2026-11-29
 
 | Uso | Archivo | Fuente | Licencia |
 | --- | --- | --- | --- |
-| Portada | `src/assets/hero-bolivia.jpg` | Diego Delso, Salar de Uyuni (Wikimedia Commons) | CC BY-SA 4.0 |
 | Portada de Entrevista a François Lott | `src/assets/projects/entrevista-lott/cover.jpg` | NASA Earth Observatory / ISS Expedition 24 | Dominio público |
 | Galería de Entrevista a François Lott | `src/assets/projects/entrevista-lott/altiplano-sentinel.jpg` | Copernicus Sentinel data 2020, ESA | Atribución |
 | Portada de TIPNIS | `src/assets/projects/tipnis/cover.jpg` | Fernando Locatelli (Wikimedia Commons) | CC BY 3.0 |
