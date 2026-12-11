@@ -959,7 +959,7 @@ html.js .hv-reveal {
   opacity: 0;
   transform: translateY(14px);
 }
-.hv-ready .hv-reveal {
+html.js .hv-ready .hv-reveal {
   opacity: 1;
   transform: none;
   transition:
@@ -972,7 +972,7 @@ html.js .hv-line {
   transition: clip-path 1.1s var(--hv-ease);
   transition-delay: var(--d, 0s);
 }
-.hv-ready .hv-line {
+html.js .hv-ready .hv-line {
   clip-path: inset(0 0 -12% 0);
 }
 .hv-ready .hv-media {
