@@ -95,7 +95,14 @@ const areaAccents = [
             <p class="mt-3 max-w-xl font-body text-[1.05rem] leading-7 text-ink-soft">
               {coverStory.data.summary}
             </p>
-            <span class="btn btn-outline mt-6 group-hover:bg-ink group-hover:text-canvas">
+            <span
+              class:list={[
+                'btn mt-6 group-hover:border-ink group-hover:bg-ink group-hover:text-canvas',
+                coverStory.data.type === 'campana'
+                  ? 'border-forest bg-forest text-canvas'
+                  : 'btn-outline',
+              ]}
+            >
               {coverStory.data.type === 'campana' ? 'Conocer la campaña' : 'Leer la historia'}
               <Icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1" />
             </span>
