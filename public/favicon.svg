@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CIADS">
-  <rect width="64" height="64" fill="#2f5d50"/>
-  <path d="M54 10C35 11 16 24 14 50c22 2 40-16 40-40Z" fill="#f5f0e8"/>
+  <rect width="64" height="64" fill="#17795e"/>
+  <path d="M43 13.53A21.5 21.5 0 1 0 43 50.47L43 37.94A12.5 12.5 0 1 1 43 26.06Z" fill="#f7f2e9"/>
+  <path d="M42.8 41c-2-8.8 2.4-15.4 13.2-17.4-1.5 9-5.3 14.7-13.2 17.4Z" fill="#a04720"/>
 </svg>
