@@ -194,3 +194,4 @@ npm run check
 | 2026-11-29 | `npm run check` y `npm run build` correctos; sin enlaces rotos internos ni `alt=""`. |
 | 2026-12-11 | Favicon nuevo (C con hoja sobre verde queñua) y fusión a `main`. |
 | 2026-12-11 | Limpieza: ramas `redesign`, `legacy` y `devPablo` eliminadas; stubs e imágenes sin uso retirados. |
+| 2026-12-11 | Rendimiento: video del hero 7,5 → 0,9 MB, imágenes recomprimidas y `srcset` con ancho explícito; `dist` queda en ~11 MB. |
